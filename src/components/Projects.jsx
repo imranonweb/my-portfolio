@@ -6,6 +6,10 @@ import SectionHead from './SectionHead.jsx'
 import ProjectImage from './ProjectImage.jsx'
 
 function Card({ p, index }) {
+  const visibleStack = p.stack.slice(0, 5)
+  const extraCount = p.stack.length - visibleStack.length
+  const repos = p.repos?.length ? p.repos : [{ label: 'GitHub', url: p.github }]
+
   return (
     <Reveal variant="up" delay={index * 70} className="pcard-wrap">
       <article className={`pcard tone-${p.tone}`}>
@@ -19,20 +23,17 @@ function Card({ p, index }) {
             <small className={/[ঀ-৿]/.test(p.native) ? 'lang-bn' : ''}>{p.native}</small>
           </h3>
           <p className="pcard-summary">{p.summary}</p>
-          <dl className="pcard-meta">
-            <div>
-              <dt>What I built</dt>
-              <dd>{p.built}</dd>
-            </div>
-            <div>
-              <dt>Key engineering highlight</dt>
-              <dd>{p.challenges[0]}</dd>
-            </div>
-          </dl>
+          {p.highlight && (
+            <p className="pcard-highlight">
+              <span>Highlight</span>
+              {p.highlight}
+            </p>
+          )}
           <ul className="chips" aria-label="Technologies used">
-            {p.stack.map((s) => (
+            {visibleStack.map((s) => (
               <li key={s}>{s}</li>
             ))}
+            {extraCount > 0 && <li className="chip-more">+{extraCount}</li>}
           </ul>
           <div className="pcard-actions">
             <Link className="btn btn-sun" to={`/projects/${p.slug}`}>
@@ -47,16 +48,35 @@ function Card({ p, index }) {
             >
               Live <FaArrowUpRightFromSquare aria-hidden="true" />
             </a>
-            <a
-              className="icon-btn"
-              href={p.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${p.name} GitHub repository`}
-              title="GitHub repository"
-            >
-              <FaGithub aria-hidden="true" />
-            </a>
+            {repos.length === 1 ? (
+              <a
+                className="icon-btn"
+                href={repos[0].url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${p.name} GitHub repository`}
+                title="GitHub repository"
+              >
+                <FaGithub aria-hidden="true" />
+              </a>
+            ) : (
+              <div className="pcard-repos">
+                {repos.map((r) => (
+                  <a
+                    key={r.label}
+                    className="repo-pill"
+                    href={r.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${p.name} ${r.label} GitHub repository`}
+                    title={`${r.label} repository`}
+                  >
+                    <FaGithub aria-hidden="true" />
+                    <span>{r.label}</span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </article>
@@ -71,7 +91,7 @@ export default function Projects() {
         <SectionHead
           title="Selected"
           accent="projects"
-          sub="Full-stack web applications and applied machine-learning work — each with a live deployment, public source code, and an engineering breakdown."
+          sub="Full-stack web platforms and applied machine-learning work — each with a live deployment, public source code, and an engineering breakdown."
         />
         <div className="pgrid">
           {projects.map((p, i) => (

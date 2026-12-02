@@ -5,8 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "snapshot": "node scripts/update-snapshot.mjs",
-    "prebuild": "node scripts/update-snapshot.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

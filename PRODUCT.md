@@ -20,21 +20,21 @@ A personal portfolio that proves Imran is a full-stack developer who also solves
 
 ## Positioning
 
-A full-stack developer and competitive programmer whose coding-platform record is shown live (Codeforces, CodeChef, LeetCode) rather than claimed, next to three shipped projects with live links and client repositories.
+A Software Engineer & CSE student whose coding-platform record (Codeforces, CodeChef), onsite IUPC/IDPC results, and 400+ solved problems sit alongside three shipped projects (PizzaHub, BazarDor, ChurnIQ) with live demos and source repositories.
 
 ## Operating Context
 
-- Owner: Md. Al Imran Emon, handle `imranonweb`, CSE student (4th year, expected 2027, CGPA 3.54) at Green University of Bangladesh; HSC at Dinajpur Government College (GPA 5.00).
-- Role: Programming Lead, Green University Computer Club (GUCC).
-- Learning MERN through Programming Hero; exploring AI/ML and backend engineering. Goal: software engineer in scalable systems and AI-driven solutions.
-- Required sections (course brief): responsive navbar, designation + photo, resume button, social links, About, Skills (visual), Education, Experience, Projects (3+ cards each linking to a detail page with stack, description, live link, client repo link, challenges, future plans), Contact (email, WhatsApp), footer.
+- Owner: Md. Al Imran Emon, handle `imranonweb`, Dhaka, Bangladesh; B.Sc. in CSE (Aug. 2023 – Present, expected Aug. 2027, CGPA 3.54/4.00) at Green University of Bangladesh.
+- Role: Programming & Development Secretary (Lead), Green University Computer Club (GUCC, 2026 – Present).
+- Focus: Full-stack software engineering, competitive programming, ML enthusiasm, and undergraduate thesis on LLM-based cybersecurity.
+- Certification: CSE Fundamentals with Phitron.
 
 ## Capabilities and Constraints
 
-- Live ratings: Codeforces (public CORS API), LeetCode (third-party API), CodeChef (no API; server-side scrape or snapshot). Must degrade to a dated snapshot when a source is down.
-- Phone number deliberately not published. Email and WhatsApp only.
+- Live ratings: Codeforces (public CORS API) and CodeChef (serverless route / CORS proxy with dated snapshot fallback).
+- Contact: Email (`alimranemon93@gmail.com`), phone (`+8801776824668`), and WhatsApp.
 - Resume lives on Google Drive (view + download link).
-- Projects: BazarDor, Customer Churn Prediction (ChurnIQ), E-Health, each with a screenshot in `public/`.
+- Projects: PizzaHub, BazarDor, ChurnIQ, each with a screenshot in `public/projects/`.
 
 ## Brand Commitments
 

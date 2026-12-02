@@ -32,6 +32,7 @@ export default function ProjectDetail() {
     )
   }
   const next = projects[(index + 1) % projects.length]
+  const repos = p.repos?.length ? p.repos : [{ label: 'GitHub Repository', url: p.github }]
 
   return (
     <article className={`detail tone-${p.tone}`}>
@@ -52,10 +53,22 @@ export default function ProjectDetail() {
             <a className="btn btn-sun" href={p.live} target="_blank" rel="noreferrer">
               <FaArrowUpRightFromSquare aria-hidden="true" /> Live Demo
             </a>
-            <a className="btn btn-line" href={p.github} target="_blank" rel="noreferrer">
-              <FaGithub aria-hidden="true" /> GitHub Repository
-            </a>
+            {repos.map((r) => (
+              <a key={r.label} className="btn btn-line" href={r.url} target="_blank" rel="noreferrer">
+                <FaGithub aria-hidden="true" /> {repos.length > 1 ? `${r.label} Repo` : r.label}
+              </a>
+            ))}
           </div>
+          {p.metrics?.length > 0 && (
+            <dl className="d-metrics" aria-label="Project key metrics">
+              {p.metrics.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </header>
 
         <Reveal variant="scale" className={`browser ${expanded ? 'is-expanded' : ''}`}>

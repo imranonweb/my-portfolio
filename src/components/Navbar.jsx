@@ -81,7 +81,14 @@ export default function Navbar() {
       <div id="mobile-menu" className={`sheet ${open ? 'open' : ''}`} aria-hidden={!open}>
         <nav aria-label="Mobile">
           {navLinks.map((l, i) => (
-            <Link key={l.id} to={`/#${l.id}`} onClick={close} style={{ '--i': i }} tabIndex={open ? 0 : -1}>
+            <Link
+              key={l.id}
+              to={`/#${l.id}`}
+              onClick={close}
+              className={active === l.id ? 'is-active' : ''}
+              style={{ '--i': i }}
+              tabIndex={open ? 0 : -1}
+            >
               {l.label}
             </Link>
           ))}

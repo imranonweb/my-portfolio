@@ -1,12 +1,14 @@
-import { platforms, profile } from '../data.js'
+import { useState } from 'react'
+import { platforms, profile, cpAchievements } from '../data.js'
 import { useStats } from '../hooks/useStats.jsx'
 import { TIERS } from '../lib/platforms.js'
-import { SiCodeforces, SiCodechef, SiLeetcode } from 'react-icons/si'
-import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
+import { SiCodeforces, SiCodechef } from 'react-icons/si'
+import { FaArrowUpRightFromSquare, FaChartLine } from 'react-icons/fa6'
 import Reveal from './Reveal.jsx'
 import SectionHead from './SectionHead.jsx'
+import RatingChart from './RatingChart.jsx'
 
-const icons = { codeforces: SiCodeforces, codechef: SiCodechef, leetcode: SiLeetcode }
+const icons = { codeforces: SiCodeforces, codechef: SiCodechef }
 const fmt = (n) => (n == null ? '—' : new Intl.NumberFormat('en-US').format(n))
 
 function tierColor(key, data, fallback) {
@@ -34,15 +36,28 @@ function formatSourceStatus(entry, generatedAt) {
 
 export default function Contests() {
   const { stats, generatedAt } = useStats()
+  const [chartKey, setChartKey] = useState(null)
+  const activePlatform = platforms.find((p) => p.key === chartKey)
+  const activeEntry = activePlatform ? stats[activePlatform.key] : null
 
   return (
     <section id="contests" className="section">
       <div id="cp" className="wrap">
         <SectionHead
-          title="Competitive"
-          accent="programming"
-          sub="A problem-solving foundation I continue to value — keeping algorithmic thinking, C++ fluency, and edge-case discipline sharp."
+          title="Problem solving &"
+          accent="contests"
+          sub="Algorithmic problem solving in C++ across rated online rounds and onsite inter-university contests."
         />
+
+        <div className="cp-highlights">
+          {cpAchievements.map((a, i) => (
+            <Reveal key={a.label} variant="up" delay={i * 50} className="cp-hl-card">
+              <strong className="cp-hl-metric">{a.metric}</strong>
+              <span className="cp-hl-label">{a.label}</span>
+              <p className="cp-hl-detail">{a.detail}</p>
+            </Reveal>
+          ))}
+        </div>
 
         <div className="cp-grid">
           {platforms.map((p, i) => {
@@ -55,6 +70,8 @@ export default function Contests() {
               p.key === 'codechef' && data.division
                 ? `${data.title} · Div ${data.division}`
                 : data.title
+            const hasHistory = Boolean(data.history?.length)
+            const isOpen = chartKey === p.key
 
             return (
               <Reveal
@@ -108,11 +125,47 @@ export default function Contests() {
                     <i aria-hidden="true" />
                     {source.label}
                   </span>
+                  <div className="cp-foot-right">
+                    {(data.contests != null || data.solved != null) && (
+                      <span className="cp-counts">
+                        {data.contests != null ? `${fmt(data.contests)} contests` : ''}
+                        {data.contests != null && data.solved != null ? ' · ' : ''}
+                        {data.solved != null ? `${fmt(data.solved)} solved` : ''}
+                      </span>
+                    )}
+                    {hasHistory && (
+                      <button
+                        type="button"
+                        className={`cp-chart-btn ${isOpen ? 'is-open' : ''}`}
+                        onClick={() => setChartKey(isOpen ? null : p.key)}
+                        aria-expanded={isOpen}
+                      >
+                        <FaChartLine aria-hidden="true" />
+                        <span>{isOpen ? 'Hide graph' : 'Graph'}</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </Reveal>
             )
           })}
         </div>
+
+        {activePlatform && activeEntry && (
+          <div className="cp-chart-panel" style={{ '--c': activePlatform.color }}>
+            <div className="cp-chart-head">
+              <h3>{activePlatform.name} Rating Progression</h3>
+              <button
+                type="button"
+                className="cp-chart-close"
+                onClick={() => setChartKey(null)}
+              >
+                Close
+              </button>
+            </div>
+            <RatingChart platform={activePlatform} data={activeEntry.data} />
+          </div>
+        )}
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { FaDownload, FaArrowDown, FaFileLines } from 'react-icons/fa6'
-import { profile, roles } from '../data.js'
+import { FaDownload, FaArrowDown, FaFileLines, FaLocationDot } from 'react-icons/fa6'
+import { profile, roles, heroStats } from '../data.js'
 import { prefersReducedMotion } from '../hooks/motion.js'
 import SocialLinks from './SocialLinks.jsx'
 import Wheel from './Wheel.jsx'
@@ -37,28 +37,45 @@ export default function Hero() {
           <p className="designation">{profile.headline}</p>
           <Rotator />
           <p className="lead">
-            CSE student at Green University of Bangladesh 3building
-            full-stack web applications with React, Next.js, Node.js, and SQL/NoSQL databases,
-            alongside applied machine-learning projects and a problem-solving foundation in
-            competitive programming.
+            Computer Science &amp; Engineering student at Green University of Bangladesh who enjoys
+            solving algorithmic problems and building software that makes everyday tasks easier —
+            combining full-stack development, competitive programming, and an undergraduate thesis on
+            LLM-based cybersecurity.
+          </p>
+          <p className="hero-loc">
+            <FaLocationDot aria-hidden="true" />
+            <span>{profile.location}</span>
           </p>
           <div className="cta-row">
             <a className="btn btn-sun" href="#projects">
               View Projects <FaArrowDown aria-hidden="true" />
             </a>
-            <a className="btn btn-line" href={profile.resume} target="_blank" rel="noreferrer">
-              <FaFileLines aria-hidden="true" /> Resume
-            </a>
-            <a
-              className="btn btn-text"
-              href={profile.resumeDownload}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Download resume PDF"
-            >
-              <FaDownload aria-hidden="true" /> Download PDF
-            </a>
+            <div className="cta-resume-group">
+              <a className="btn btn-line" href={profile.resume} target="_blank" rel="noreferrer">
+                <FaFileLines aria-hidden="true" /> Resume
+              </a>
+              <a
+                className="icon-btn"
+                href={profile.resumeDownload}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Download resume PDF"
+                title="Download resume PDF"
+              >
+                <FaDownload aria-hidden="true" />
+              </a>
+            </div>
           </div>
+
+          <dl className="hero-proof" aria-label="Key milestones">
+            {heroStats.map((s) => (
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           <SocialLinks className="hero-socials" />
         </div>
 
@@ -75,8 +92,8 @@ export default function Hero() {
               fetchPriority="high"
             />
           </figure>
-          <span className="sticker st-1">Full-Stack</span>
-          <span className="sticker st-2">Applied ML</span>
+          <span className="sticker st-1">Software Eng.</span>
+          <span className="sticker st-2">ML Enthusiast</span>
           <span className="sticker st-3">DSA · C++</span>
           <p className="ribbon lang-bn" lang="bn">{profile.bangla}</p>
           <p className="status"><i /> Open to opportunities</p>

@@ -1,12 +1,10 @@
-import { skills } from '../data.js'
+import { marqueeSkills } from '../data.js'
 import Wheel from './Wheel.jsx'
-
-const names = skills.flatMap((g) => g.items.map((i) => i.name))
 
 function Track({ hidden = false }) {
   return (
     <ul className="band-track" aria-hidden={hidden || undefined}>
-      {names.map((n) => (
+      {marqueeSkills.map((n) => (
         <li key={n}>
           {n}
           <Wheel size={26} />
@@ -27,4 +25,3 @@ export default function Band() {
     </div>
   )
 }
-

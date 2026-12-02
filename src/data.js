@@ -2,19 +2,23 @@ import {
   SiReact, SiNextdotjs, SiTailwindcss,
   SiExpress, SiPostgresql, SiMongodb,
   SiSupabase, SiTypescript, SiJavascript, SiCplusplus,
-  SiGit, SiPython, SiScikitlearn, SiPandas, SiStreamlit,
+  SiGit, SiPython, SiScikitlearn, SiPandas,
+  SiPhp, SiMysql, SiHtml5, SiPostman, SiVercel, SiNodedotjs,
+  SiJsonwebtokens, SiNumpy, SiShadcnui,
 } from 'react-icons/si'
+import { FaJava, FaCss3Alt, FaBrain, FaShieldHalved, FaCode } from 'react-icons/fa6'
 
 export const profile = {
   name: 'Md. Al Imran Emon',
   short: 'Emon',
   bangla: 'আল ইমরান ইমন',
   handle: 'imranonweb',
-  designation: 'Full Stack Developer',
-  headline: 'Full-Stack Developer with a growing specialization in Machine Learning',
+  designation: 'Software Engineer',
+  headline: 'Software Engineer · CSE Student & ML Enthusiast',
+  location: 'Dhaka, Bangladesh',
   photo: '/emon.jpg',
-  resume: 'https://drive.google.com/file/d/1lEf9fQoIDHwoa03-hUiCzj3uENtVXSmI/view',
-  resumeDownload: 'https://drive.google.com/uc?export=download&id=1lEf9fQoIDHwoa03-hUiCzj3uENtVXSmI',
+  resume: 'https://drive.google.com/file/d/1A_tEth6si-HOMbFeigdiE3Hez0K_ThJ-/view?usp=sharing',
+  resumeDownload: 'https://drive.google.com/uc?export=download&id=1A_tEth6si-HOMbFeigdiE3Hez0K_ThJ-',
   email: 'alimranemon93@gmail.com',
   phone: '+8801776824668',
   phoneDisplay: '+880 1776-824668',
@@ -26,85 +30,214 @@ export const profile = {
 
 export const roles = [
   'full-stack web applications',
-  'MERN & Next.js products',
-  'applied machine-learning tools',
-  'role-scoped backend systems',
+  'multi-role Next.js platforms',
+  'REST APIs & auth systems',
+  'applied ML & LLM security tools',
+]
+
+export const heroStats = [
+  { value: '400+', label: 'Problems Solved' },
+  { value: '4th & 7th', label: 'Onsite IDPCs' },
+  { value: '3.54/4.00', label: 'CSE CGPA' },
+  { value: '2★', label: 'CodeChef · GUCC Lead' },
 ]
 
 export const socials = [
   { name: 'GitHub', url: 'https://github.com/imranonweb', icon: 'github' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/al-imran-emon/', icon: 'linkedin' },
-  { name: 'Facebook', url: 'https://www.facebook.com/imranonweb1/', icon: 'facebook' },
   { name: 'Codeforces', url: 'https://codeforces.com/profile/imranonweb', icon: 'codeforces' },
   { name: 'CodeChef', url: 'https://www.codechef.com/users/imranonweb', icon: 'codechef' },
-  { name: 'LeetCode', url: 'https://leetcode.com/u/imranonweb/', icon: 'leetcode' },
 ]
 
 export const platforms = [
-  { key: 'codeforces', name: 'Codeforces', url: socials[3].url, color: '#2ad4c4' },
-  { key: 'codechef', name: 'CodeChef', url: socials[4].url, color: '#ffb92e' },
-  { key: 'leetcode', name: 'LeetCode', url: socials[5].url, color: '#ff8a3d' },
+  { key: 'codeforces', name: 'Codeforces', url: socials[2].url, color: '#2ad4c4' },
+  { key: 'codechef', name: 'CodeChef', url: socials[3].url, color: '#ffb92e' },
+]
+
+export const cpAchievements = [
+  {
+    metric: '400+',
+    label: 'Problems Solved',
+    detail: 'Solved across competitive programming platforms',
+  },
+  {
+    metric: '4th & 7th',
+    label: 'Onsite IDPCs',
+    detail: 'Top placements in intra-department programming contests',
+  },
+  {
+    metric: '2 IUPCs',
+    label: 'Inter-University Contests',
+    detail: 'Onsite team competition experience under time pressure',
+  },
 ]
 
 export const currently = [
-  { label: 'Primary Focus', text: 'Full-stack web development with React, Next.js, Node.js/Express & MongoDB/PostgreSQL' },
-  { label: 'Specialization', text: 'Machine learning workflows, model evaluation & explainable AI in Python' },
-  { label: 'Foundation', text: 'Algorithmic problem solving in C++ on Codeforces, CodeChef & LeetCode' },
+  {
+    label: 'Software Eng.',
+    text: 'Building full-stack platforms with Next.js, React, TypeScript, Node.js, Express, and SQL/NoSQL databases',
+  },
+  {
+    label: 'Thesis & ML',
+    text: 'Conducting undergraduate thesis on LLM-based cybersecurity while exploring applied machine learning',
+  },
+  {
+    label: 'Problem Solving',
+    text: '400+ problems solved in C++, 2-Star on CodeChef, 2 IUPCs, and 4th & 7th in onsite IDPCs',
+  },
+]
+
+export const marqueeSkills = [
+  'JavaScript',
+  'TypeScript',
+  'Next.js',
+  'React.js',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'PostgreSQL',
+  'MySQL',
+  'Supabase',
+  'Tailwind CSS',
+  'shadcn/ui',
+  'Better Auth',
+  'JWT',
+  'Python',
+  'Scikit-learn',
+  'XGBoost',
+  'SHAP',
+  'C++',
+  'Java',
+  'PHP',
 ]
 
 export const skills = [
   {
-    category: 'Software Development',
-    subtitle: 'Demonstrated across shipped full-stack projects',
-    tone: 'marigold',
-    items: [
-      { name: 'JavaScript (ES6+) & TypeScript', icon: SiTypescript, color: '#4a9dff', note: 'Application logic, async workflows & typed contracts in BazarDor and E-Health' },
-      { name: 'React 19 & Next.js', icon: SiReact, color: '#61DAFB', note: 'SPA architecture, React Router v7 & Next.js App Router (Server/Client Components)' },
-      { name: 'Node.js, Express & REST APIs', icon: SiExpress, color: '#6cc24a', note: 'Backend routing, authentication flows & API integration' },
-      { name: 'PostgreSQL & Supabase', icon: SiPostgresql, color: '#6aa3e8', note: 'Relational schema design, Row-Level Security (RLS) & private storage buckets' },
-      { name: 'MongoDB Atlas', icon: SiMongodb, color: '#47c26b', note: 'Document data modelling, aggregation & market price persistence' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8', note: 'Responsive layouts, custom design tokens & accessible UI components' },
-      { name: 'Git & GitHub', icon: SiGit, color: '#ff6b45', note: 'Version control, branching & deployment workflows' },
-    ],
-  },
-  {
-    category: 'Machine Learning & Data',
-    subtitle: 'Applied in coursework & ChurnIQ; actively expanding',
-    tone: 'magenta',
-    items: [
-      { name: 'Python', icon: SiPython, color: '#ffd43b', note: 'Data preprocessing, ML pipelines & scripting' },
-      { name: 'NumPy & Pandas', icon: SiPandas, color: '#4dabf7', note: 'Exploratory data analysis, feature engineering & tabular data cleaning' },
-      { name: 'scikit-learn & XGBoost', icon: SiScikitlearn, color: '#ff9f43', note: 'Supervised classification, class-imbalance handling & stratified CV' },
-      { name: 'Model Evaluation & SHAP', icon: SiScikitlearn, color: '#ff6b9d', note: 'ROC-AUC, precision/recall trade-offs & per-prediction SHAP explainability' },
-      { name: 'Streamlit', icon: SiStreamlit, color: '#ff6b6b', note: 'Interactive web deployment for machine-learning models' },
-      { name: 'Deep Learning & ML Systems', icon: SiPython, color: '#d6cbb7', tag: 'Exploring', note: 'Expanding through university coursework and hands-on experimentation' },
-    ],
-  },
-  {
-    category: 'Computer Science Foundations',
-    subtitle: 'Core academic & problem-solving background',
+    category: 'Programming Languages & CS Core',
+    subtitle: 'Problem solving, competitive programming & academic foundation',
     tone: 'teal',
     items: [
-      { name: 'C++', icon: SiCplusplus, color: '#4db3ff', note: 'Primary language for algorithmic problem solving and STL data structures' },
-      { name: 'Data Structures & Algorithms', icon: SiCplusplus, color: '#2ad4c4', note: 'Graphs, trees, dynamic programming, greedy methods & complexity analysis' },
-      { name: 'Object-Oriented Programming', icon: SiJavascript, color: '#ffb92e', note: 'Encapsulation, abstraction & modular software design' },
-      { name: 'Database Management (DBMS)', icon: SiPostgresql, color: '#5fa8d8', note: 'Relational modelling, normalization, indexing & access control' },
+      {
+        name: 'JavaScript & TypeScript',
+        icon: SiTypescript,
+        color: '#4a9dff',
+        note: 'Full-stack web apps, async workflows & strict type safety across PizzaHub and BazarDor',
+      },
+      {
+        name: 'C++ & Data Structures / Algorithms',
+        icon: SiCplusplus,
+        color: '#2ad4c4',
+        note: 'Primary problem-solving language — 400+ problems solved, 2 IUPCs & 4th/7th in IDPCs',
+      },
+      {
+        name: 'Python, Java, PHP & SQL',
+        icon: FaCode,
+        color: '#ffd43b',
+        note: 'ML experimentation, OOP coursework, server-side scripting & relational querying',
+      },
+      {
+        name: 'OOP, DBMS & Leadership',
+        icon: FaJava,
+        color: '#ffb92e',
+        note: 'Modular software design, schema normalization, teamwork & GUCC technical leadership',
+      },
     ],
+    chips: ['JavaScript', 'TypeScript', 'PHP', 'C++', 'Java', 'Python', 'SQL', 'DSA', 'OOP', 'DBMS', 'Problem Solving', 'Teamwork', 'Leadership'],
+  },
+  {
+    category: 'Frontend Engineering',
+    subtitle: 'Responsive, accessible & multi-role web interfaces',
+    tone: 'vermilion',
+    items: [
+      {
+        name: 'React.js & Next.js',
+        icon: SiNextdotjs,
+        color: '#f7eddb',
+        note: 'App Router, Server/Client boundaries & role-based dashboards in PizzaHub and BazarDor',
+      },
+      {
+        name: 'Tailwind CSS & shadcn/ui',
+        icon: SiTailwindcss,
+        color: '#38BDF8',
+        note: 'Design systems, responsive layouts, accessible UI primitives & Bengali-friendly interfaces',
+      },
+      {
+        name: 'HTML5 & CSS3',
+        icon: SiHtml5,
+        color: '#ff6b45',
+        note: 'Semantic markup, modern CSS Grid/Flexbox & WCAG-conscious visual hierarchy',
+      },
+    ],
+    chips: ['HTML5', 'CSS3', 'React.js', 'Next.js', 'Tailwind CSS', 'shadcn/ui'],
+  },
+  {
+    category: 'Backend, Auth & Databases',
+    subtitle: 'Role-scoped APIs, authentication, payments & persistence',
+    tone: 'marigold',
+    items: [
+      {
+        name: 'Node.js, Express.js & REST APIs',
+        icon: SiNodedotjs,
+        color: '#6cc24a',
+        note: 'Multi-role backend services, cart/order pipelines & Stripe Checkout integration',
+      },
+      {
+        name: 'JWT & Better Auth',
+        icon: SiJsonwebtokens,
+        color: '#ffb92e',
+        note: 'Token verification, role-based access control & OAuth / email-password sessions',
+      },
+      {
+        name: 'MongoDB, PostgreSQL, MySQL & Supabase',
+        icon: SiMongodb,
+        color: '#47c26b',
+        note: 'Document modelling, relational schemas, aggregation & RLS-backed storage',
+      },
+    ],
+    chips: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'Better Auth', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase'],
+  },
+  {
+    category: 'ML Exploration, Security & Tooling',
+    subtitle: 'ML enthusiast, LLM-based cybersecurity thesis & developer workflow',
+    tone: 'magenta',
+    items: [
+      {
+        name: 'Scikit-learn, XGBoost & SHAP',
+        icon: SiScikitlearn,
+        color: '#ff9f43',
+        note: 'Model benchmarking (0.845 ROC-AUC Random Forest) & explainable predictions in ChurnIQ',
+      },
+      {
+        name: 'Pandas & NumPy',
+        icon: SiPandas,
+        color: '#4dabf7',
+        note: 'Tabular data cleaning, feature engineering & exploratory analysis',
+      },
+      {
+        name: 'LLM-Based Cybersecurity',
+        icon: FaShieldHalved,
+        color: '#ff4d94',
+        tag: 'Thesis',
+        note: 'Undergraduate thesis exploring Large Language Models in cybersecurity workflows',
+      },
+      {
+        name: 'Git, GitHub, Postman, VS Code & Vercel',
+        icon: SiGit,
+        color: '#ff6b45',
+        note: 'Version control, API testing, daily development environment & cloud deployments',
+      },
+    ],
+    chips: ['Scikit-learn', 'Pandas', 'NumPy', 'XGBoost', 'SHAP', 'Git', 'GitHub', 'Postman', 'VS Code', 'Vercel'],
   },
 ]
 
 export const education = [
   {
     school: 'Green University of Bangladesh',
-    degree: 'B.Sc. in Computer Science & Engineering',
-    meta: '4th year · Expected graduation 2027',
-    stamp: { label: 'CGPA', value: '3.54' },
-  },
-  {
-    school: 'Dinajpur Government College',
-    degree: 'Higher Secondary Certificate (HSC · Science)',
-    meta: 'Completed',
-    stamp: { label: 'GPA', value: '5.00' },
+    degree: 'B.Sc. in Computer Science and Engineering',
+    meta: 'Aug. 2023 – Present · Expected Graduation: Aug. 2027',
+    thesis: 'Undergraduate Thesis: LLM-Based Cybersecurity',
+    stamp: { label: 'CGPA', value: '3.54/4.00' },
   },
 ]
 
@@ -112,15 +245,71 @@ export const experience = [
   {
     role: 'Programming & Development Secretary (Lead)',
     org: 'Green University Computer Club (GUCC)',
-    meta: 'Green University of Bangladesh · Current',
+    meta: '2026 – Present · Green University of Bangladesh',
     points: [
-      'Leading and Arranging Various Event, Competition and Programming sessions inside the campus.',
-      'Maintained and Developed the GUCC official website.',
+      'Led the planning and execution of the GUCC × Brain Station 23 Industry Visit 2026, coordinating participant selection, registration, communication, and event logistics.',
+      'Contribute to the development and maintenance of the GUCC Website and support the club’s technical initiatives.',
+      'Coordinate programming activities and technical initiatives to encourage student engagement and collaborative learning.',
     ],
   },
 ]
 
+export const certifications = [
+  {
+    title: 'CSE Fundamentals with Phitron',
+    issuer: 'Phitron',
+    meta: 'Verified Credential · Core CS, C/C++, Data Structures & Algorithms',
+    url: 'https://drive.google.com/file/d/1I9fSeCJPJh0tftJ7s65Cy3kwF9FZZtMO/view',
+  },
+]
+
+export const languages = [
+  { name: 'Bangla', level: 'Native' },
+  { name: 'English', level: 'Professional Working Proficiency' },
+  { name: 'Hindi', level: 'Conversational' },
+]
+
 export const projects = [
+  {
+    slug: 'pizzahub',
+    name: 'PizzaHub',
+    native: 'Pizza Ordering Platform',
+    kind: 'Full-Stack Marketplace',
+    tone: 'vermilion',
+    image: '/projects/pizzahub.png',
+    highlight: 'Customer, Vendor & Admin dashboards · Better Auth + JWT + Stripe Checkout',
+    summary:
+      'Full-stack marketplace connecting customers with local pizza vendors through multi-role dashboards, order tracking, and vendor subscriptions.',
+    problem:
+      'Local pizza vendors and hungry customers often rely on fragmented ordering channels without unified menu discovery, role-based store moderation, or transparent order tracking.',
+    built:
+      'Built a full-stack marketplace using Next.js, Node.js, and MongoDB with menu discovery, search, cart checkout, Cash on Delivery, order tracking, three role-based dashboards (Customer, Vendor, Admin), Better Auth with JWT verification, and Stripe Checkout for Premium vendor subscriptions.',
+    stack: ['Next.js', 'Node.js', 'MongoDB', 'Better Auth', 'JWT', 'Stripe'],
+    description:
+      'PizzaHub is a multi-role pizza ordering marketplace connecting customers with local pizza vendors. Customers can browse menus, search items, manage carts, place Cash on Delivery orders, and track order progress in real time. Vendors manage menus and incoming orders from dedicated dashboards, while Admins handle platform-wide moderation, role-based access, and Premium vendor subscription upgrades powered by Stripe Checkout.',
+    live: 'https://pizzahub-client-murex.vercel.app/',
+    github: 'https://github.com/imranonweb/pizzahub-client',
+    repos: [
+      { label: 'Client', url: 'https://github.com/imranonweb/pizzahub-client' },
+      { label: 'Server', url: 'https://github.com/imranonweb/pizzahub-server' },
+    ],
+    metrics: [
+      { label: 'Architecture', value: 'Client + Server' },
+      { label: 'Access Control', value: '3 Role Dashboards' },
+      { label: 'Auth & Billing', value: 'JWT + Stripe' },
+    ],
+    challenges: [
+      'Architected separate Customer, Vendor, and Admin dashboards with strict role-based access control and menu moderation workflows.',
+      'Integrated Better Auth with JWT verification across separated Next.js client and Node.js/Express server deployments.',
+      'Implemented Stripe Checkout subscription flows for Premium vendor tiers alongside Cash on Delivery customer order tracking.',
+      'Built responsive menu discovery, live search, and cart state management backed by MongoDB.',
+    ],
+    future: [
+      'Real-time WebSocket order status notifications for kitchens and customers.',
+      'Delivery radius filtering and rider dispatch assignment.',
+      'Vendor sales analytics with top-performing menu insights.',
+    ],
+  },
   {
     slug: 'bazardor',
     name: 'BazarDor',
@@ -128,85 +317,71 @@ export const projects = [
     kind: 'Full-Stack Web App',
     tone: 'marigold',
     image: '/projects/bazardor.png',
-    summary: 'Tracks and compares daily essential commodity prices across Bangladeshi markets in a Bangla-first interface.',
+    highlight: 'Division-wise price exploration, comparisons & Bengali-friendly UI',
+    summary:
+      'Bangladesh-focused platform to explore daily commodity prices, compare rates across divisions, and monitor market trends.',
     problem:
       'Everyday shoppers in Bangladesh often lack a single, accessible place to check and compare daily retail commodity prices across divisions and market categories.',
     built:
-      'Built a Bangla-first full-stack web application using Next.js App Router, TypeScript, and MongoDB Atlas with a live price-change ticker, top risers and fallers, category filtering, division-wise min/max/average rate views, and BetterAuth authentication.',
-    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS v4', 'DaisyUI', 'BetterAuth', 'MongoDB Atlas'],
+      'Developed a Bangladesh-focused full-stack web application using Next.js, TypeScript, and MongoDB featuring category-based filtering, division-wise price exploration, price comparisons, and a responsive Bengali-friendly interface.',
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS', 'Better Auth'],
     description:
-      'BazarDor is a responsive full-stack web application built to track and compare the daily prices of essential commodities across major markets in Bangladesh. Visitors can monitor price changes in a live ticker, inspect top risers and fallers, filter items by category, and compare division-wise minimum, maximum, and average rates. Authentication supports email/password along with Google and GitHub OAuth, paired with user profile management and photo uploads.',
+      'BazarDor is a responsive, Bengali-friendly web platform built to explore daily commodity prices and monitor market trends across Bangladesh. Visitors can track price changes, filter essentials by category, explore division-wise minimum, maximum, and average rates, and compare prices cleanly across markets.',
     live: 'https://bazardor-amber.vercel.app',
     github: 'https://github.com/imranonweb/bazardor',
+    repos: [{ label: 'GitHub', url: 'https://github.com/imranonweb/bazardor' }],
+    metrics: [
+      { label: 'Market Scope', value: 'Division-wise' },
+      { label: 'Interface', value: 'Bangla-friendly' },
+      { label: 'Stack', value: 'Next.js + TS' },
+    ],
     challenges: [
-      'Designed a Bangla-first interface with Bengali numerals and date formatting while keeping numeric sorting accurate across commodity categories.',
-      'Structured Next.js App Router boundaries between Server Components for data fetching and Client Components for interactive filtering and authentication.',
-      'Integrated BetterAuth with email/password plus Google and GitHub OAuth providers backed by MongoDB Atlas.',
-      'Configured reliable connection pooling and schema queries against a MongoDB Atlas replica set.',
+      'Designed a responsive, Bengali-friendly interface with clear Bangla typography while keeping numeric price sorting and comparisons accurate.',
+      'Implemented category-based filtering and division-wise price exploration across minimum, maximum, and average market rates.',
+      'Structured Next.js App Router boundaries between Server Components for data fetching and Client Components for interactive comparisons.',
+      'Integrated Better Auth with MongoDB Atlas persistence and reliable connection pooling.',
     ],
     future: [
       'Historical price trend charts across weeks and months.',
-      'User watchlists and price-change notifications for staple commodities.',
-      'Expanded coverage of district-level markets and commodity categories.',
-      'Offline-ready PWA caching for mobile market checks.',
+      'User watchlists and price-change alerts for staple commodities.',
+      'Expanded district-level market coverage and offline-ready PWA caching.',
     ],
   },
   {
     slug: 'customer-churn-prediction',
     name: 'ChurnIQ',
     native: 'Customer Churn Prediction',
-    kind: 'Machine Learning & Explainable AI',
+    kind: 'Applied ML & Explainable AI',
     tone: 'magenta',
     image: '/projects/churn.png',
-    summary: 'End-to-end telecom customer churn prediction pipeline comparing five classifiers with per-customer SHAP explanations.',
+    highlight: '0.845 ROC-AUC with Random Forest · Per-prediction SHAP explanations',
+    summary:
+      'ML application predicting telecom customer churn (0.845 ROC-AUC) with SHAP explainability for feature importance and individual outcomes.',
     problem:
-      'Predicting customer churn is only useful when retention teams can see both an accurate risk score and the specific factors driving an individual customer to leave.',
+      'Predicting customer churn is only actionable when retention teams can see both a reliable risk score and the exact drivers behind an individual customer’s churn prediction.',
     built:
-      'Developed an end-to-end Python ML pipeline on the IBM Telco dataset (7,043 records), evaluated five classifiers under stratified cross-validation, and shipped an interactive Streamlit web app that outputs churn probability, risk level, and SHAP feature attributions.',
-    stack: ['Python', 'scikit-learn', 'XGBoost', 'SHAP', 'Pandas', 'NumPy', 'Streamlit'],
+      'Built an end-to-end ML application on the IBM Telco Customer Churn dataset (7,043 records), evaluated multiple classifiers to achieve 0.845 ROC-AUC with the selected Random Forest model, and integrated SHAP inside an interactive Streamlit web app.',
+    stack: ['Python', 'Scikit-learn', 'XGBoost', 'SHAP', 'Pandas', 'NumPy', 'Streamlit'],
     description:
-      'ChurnIQ is an end-to-end machine learning project trained and evaluated on the IBM Telco Customer Churn dataset (7,043 customers). It benchmarks five supervised classifiers (Logistic Regression, Decision Tree, Random Forest, SVM, and XGBoost) using stratified cross-validation and explains individual predictions with SHAP. The model is deployed as an interactive Streamlit application that returns a customer churn probability, a risk tier, and a feature-level explanation.',
+      'ChurnIQ is an applied machine learning application trained and evaluated on the IBM Telco Customer Churn dataset. Multiple supervised classifiers were benchmarked under stratified cross-validation, achieving 0.845 ROC-AUC with the selected Random Forest model. SHAP is integrated to explain both global feature importance and individual customer prediction outcomes through an interactive Streamlit interface.',
     live: 'https://churniqwithai.streamlit.app/',
     github: 'https://github.com/imranonweb/customer-churn-prediction',
+    repos: [{ label: 'GitHub', url: 'https://github.com/imranonweb/customer-churn-prediction' }],
+    metrics: [
+      { label: 'Best ROC-AUC', value: '0.845' },
+      { label: 'Selected Model', value: 'Random Forest' },
+      { label: 'Explainability', value: 'SHAP' },
+    ],
     challenges: [
-      'Handled the 26.5% churn class imbalance by evaluating cost re-weighting and SMOTE using ROC-AUC, precision, recall, and F1 rather than accuracy alone.',
-      'Built leakage-free preprocessing pipelines to handle blank TotalCharges values, feature scaling, and categorical encoding inside cross-validation folds.',
-      'Compared five model families systematically with stratified cross-validation to select a well-calibrated classifier.',
-      'Translated model outputs into clear per-customer SHAP waterfall explanations inside the Streamlit interface.',
+      'Evaluated multiple classifiers (Logistic Regression, Decision Tree, Random Forest, SVM, XGBoost) and achieved 0.845 ROC-AUC with Random Forest.',
+      'Handled the 26.5% churn class imbalance using ROC-AUC, precision, recall, and F1 evaluation rather than accuracy alone.',
+      'Built leakage-free preprocessing pipelines inside cross-validation folds to clean missing TotalCharges and encode features safely.',
+      'Integrated SHAP to surface both global feature importance and per-customer prediction explanations in Streamlit.',
     ],
     future: [
-      'Expose the inference pipeline via a FastAPI REST endpoint for external web apps.',
-      'Add actionable retention recommendations mapped to top negative SHAP drivers.',
-      'Introduce probability calibration curves and data-drift monitoring.',
-    ],
-  },
-  {
-    slug: 'ehealth',
-    name: 'E-Health',
-    native: 'Digital Medical Records',
-    kind: 'Full-Stack Healthcare Platform',
-    tone: 'teal',
-    image: '/projects/ehealth.png',
-    summary: 'Unified patient medical record platform with role-scoped access for patients, doctors, diagnostic labs, and hospitals.',
-    problem:
-      'Patient medical histories are frequently scattered across paper files and isolated clinics, making it hard for doctors and patients to review longitudinal records securely.',
-    built:
-      'Built a multi-role clinical record web app with React 19, Vite, React Router v7, and Supabase where patients view their chronological health timeline and verified providers issue prescriptions, upload lab reports, and log hospital visits under PostgreSQL Row-Level Security.',
-    stack: ['React 19', 'Vite', 'React Router v7', 'Supabase', 'PostgreSQL (RLS)', 'Lucide'],
-    description:
-      'E-Health provides every patient with a single chronological medical history while enforcing strict, role-scoped permissions for healthcare providers. Patients review their timeline, e-prescriptions, and diagnostic reports; doctors look up patients and issue structured prescriptions; diagnostic centers upload lab results and imaging scans; and hospitals record admissions, consultations, and emergency visits.',
-    live: 'https://ehealth-omega.vercel.app',
-    github: 'https://github.com/imranonweb/ehealth',
-    challenges: [
-      'Authored granular PostgreSQL Row-Level Security (RLS) policies in Supabase so patients, doctors, labs, and hospitals only read or write authorized records.',
-      'Configured private Supabase Storage buckets with role-checked access policies for medical PDFs and diagnostic scans.',
-      'Managed authentication state, role guards, and protected routes across four distinct dashboard workflows.',
-      'Designed a unified chronological timeline schema capable of representing consultations, prescriptions, lab uploads, and hospital admissions.',
-    ],
-    future: [
-      'Doctor appointment scheduling and automated follow-up reminders.',
-      'Real-time notifications when a lab report or prescription is added.',
-      'Exportable patient summaries following standard clinical record formats.',
+      'Expose the inference pipeline via a FastAPI REST endpoint for external apps.',
+      'Map top SHAP churn drivers to suggested retention interventions.',
+      'Add probability calibration checks and input drift monitoring.',
     ],
   },
 ]

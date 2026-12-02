@@ -10,27 +10,26 @@ export default function About() {
         <div className="about-grid">
           <Reveal variant="left" className="about-statement">
             <p>
-              <span>Software development</span> first.
+              <span>Software engineering</span> first.
               <br />
-              Growing in <em>Machine Learning</em>, grounded in algorithms.
+              Curious about <em>LLM Security &amp; ML</em>, grounded in algorithms.
             </p>
           </Reveal>
 
           <div className="about-body">
             <Reveal as="p" delay={60}>
-              I&apos;m a fourth-year Computer Science &amp; Engineering student at{' '}
-              <strong>Green University of Bangladesh</strong>. My core interest is building
-              end-to-end web software that solves practical problems—designing responsive
-              interfaces, structuring clean backend APIs, and enforcing reliable database access
-              controls.
+              I&apos;m a Computer Science &amp; Engineering student at{' '}
+              <strong>Green University of Bangladesh</strong> (Aug. 2023 – Present) who enjoys
+              solving problems and building software that makes everyday tasks easier. Through
+              personal projects and academic work, I focus on full-stack web engineering—clean
+              multi-role interfaces, REST APIs, authentication flows, and SQL/NoSQL persistence.
             </Reveal>
             <Reveal as="p" delay={120}>
-              Alongside full-stack development, I&apos;m building a specialization in{' '}
-              <strong>machine learning</strong> through university coursework and applied projects,
-              with a focus on model evaluation and explainable AI. Years of{' '}
-              <strong>competitive programming</strong> shaped how I approach engineering: breaking
-              down unfamiliar problems, reasoning carefully about edge cases, and writing deliberate
-              code.
+              As a <strong>machine learning enthusiast</strong>, I enjoy applying classical ML and
+              explainability tools to real datasets, and my undergraduate thesis explores{' '}
+              <strong>LLM-based cybersecurity</strong>. Competitive programming—with 400+ solved
+              problems, 2 IUPCs, and 4th &amp; 7th placements in onsite IDPCs—trained me to break
+              down unfamiliar problems and reason carefully about edge cases.
             </Reveal>
 
             <ul className="now">

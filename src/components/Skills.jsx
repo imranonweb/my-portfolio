@@ -9,9 +9,9 @@ export default function Skills() {
         <SectionHead
           title="Technical"
           accent="skills"
-          sub="Focused on the tools and foundations demonstrated across my shipped web applications, machine-learning pipeline, and university coursework."
+          sub="Languages, frameworks, databases, and tooling used across my shipped projects, competitive programming, and thesis exploration."
         />
-        <div className="plates plates-three">
+        <div className="plates">
           {skills.map((g, gi) => (
             <Reveal
               key={g.category}
@@ -36,7 +36,9 @@ export default function Skills() {
                           {tag && (
                             <span
                               className={`skill-badge ${
-                                tag === 'Exploring' ? 'skill-badge-muted' : 'skill-badge-solid'
+                                tag === 'Exploring' || tag === 'Thesis'
+                                  ? 'skill-badge-muted'
+                                  : 'skill-badge-solid'
                               }`}
                             >
                               {tag}
@@ -49,6 +51,13 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
+              {g.chips?.length > 0 && (
+                <ul className="chips plate-tags" aria-label={`${g.category} stack`}>
+                  {g.chips.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              )}
             </Reveal>
           ))}
         </div>

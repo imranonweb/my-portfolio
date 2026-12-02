@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaEnvelope, FaWhatsapp, FaPhone, FaCopy, FaCheck, FaFileLines } from 'react-icons/fa6'
+import { FaEnvelope, FaWhatsapp, FaPhone, FaCopy, FaCheck, FaFileLines, FaLocationDot } from 'react-icons/fa6'
 import { profile } from '../data.js'
 import Reveal from './Reveal.jsx'
 import SectionHead from './SectionHead.jsx'
@@ -25,13 +25,18 @@ export default function Contact() {
         <SectionHead
           title="Get in"
           accent="touch"
-          sub="Open to software engineering and machine-learning internships, junior developer roles, and project collaborations."
+          sub="Looking for an opportunity to work with an experienced engineering team, contribute to real-world software solutions, and keep growing as a software engineer."
         />
         <Reveal variant="scale" className="contact-board">
           <Garland className="cb-garland" animated />
           <div className="cb-inner">
             <div className="cb-primary">
-              <span className="cb-channel-label">Primary Email</span>
+              <div className="cb-primary-top">
+                <span className="cb-channel-label">Primary Email</span>
+                <span className="cb-location">
+                  <FaLocationDot aria-hidden="true" /> {profile.location}
+                </span>
+              </div>
               <div className="cb-mail">
                 <FaEnvelope aria-hidden="true" className="cb-icon" />
                 <a href={`mailto:${profile.email}`} className="cb-address">
