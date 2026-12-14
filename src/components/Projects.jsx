@@ -14,8 +14,8 @@ const FILTERS = [
 ]
 
 function Card({ p, index }) {
-  const tilt = useTilt(5)
-  const visibleStack = p.stack.slice(0, 4)
+  const tilt = useTilt(4)
+  const visibleStack = p.stack.slice(0, 3)
   const extraCount = p.stack.length - visibleStack.length
   const repos = p.repos?.length ? p.repos : [{ label: 'GitHub', url: p.github }]
 
@@ -104,30 +104,40 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section section-raised">
-      <div className="wrap">
-        <SectionHead
-          title="Selected"
-          accent="projects"
-          sub="Shipped full-stack platforms & applied ML — each live with source code."
-        />
-        <div className="pfilter" role="group" aria-label="Filter projects by category">
-          {FILTERS.map((f) => {
-            const active = filter === f.key
-            return (
-              <button
-                key={f.key}
-                type="button"
-                className={`pfilter-btn ${active ? 'is-active' : ''}`}
-                aria-pressed={active}
-                onClick={() => setFilter(f.key)}
-              >
-                <span>{f.label}</span>
-                <b>{counts[f.key]}</b>
-              </button>
-            )
-          })}
+      <div className="wrap wrap-bento">
+        <div className="phead-row">
+          <SectionHead
+            title="Selected"
+            accent="projects"
+            sub="Shipped full-stack platforms & applied ML — each live with source code."
+          />
+          <div className="pfilter" role="group" aria-label="Filter projects by category">
+            {FILTERS.map((f) => {
+              const active = filter === f.key
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  className={`pfilter-btn ${active ? 'is-active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => setFilter(f.key)}
+                >
+                  <span>{f.label}</span>
+                  <b>{counts[f.key]}</b>
+                </button>
+              )
+            })}
+          </div>
         </div>
-        <div className={`pgrid ${visible.length === 1 ? 'pgrid-single' : ''}`}>
+        {visible.length > 1 && (
+          <p className="pgrid-hint" aria-hidden="true">
+            Swipe to explore &rarr;
+          </p>
+        )}
+        <div
+          className={`pgrid ${visible.length === 1 ? 'pgrid-single' : ''}`}
+          style={{ '--cols': Math.min(visible.length, 4) }}
+        >
           {visible.map((p, i) => (
             <Card key={p.slug} p={p} index={i} />
           ))}
