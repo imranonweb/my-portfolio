@@ -1,23 +1,31 @@
-import Hero from '../components/Hero.jsx'
-import Band from '../components/Band.jsx'
-import Projects from '../components/Projects.jsx'
-import Skills from '../components/Skills.jsx'
-import About from '../components/About.jsx'
-import Contests from '../components/Contests.jsx'
-import Journey from '../components/Journey.jsx'
-import Contact from '../components/Contact.jsx'
+import { FaArrowDown, FaArrowUpRightFromSquare, FaGithub, FaLinkedin, FaEnvelope, FaLocationDot, FaFileArrowDown } from 'react-icons/fa6'
+import { profile, projects, skills, education, experience, cpAchievements, socials } from '../data.js'
+
+const icons = { GitHub: FaGithub, LinkedIn: FaLinkedin, Codeforces: FaArrowUpRightFromSquare, CodeChef: FaArrowUpRightFromSquare }
+function Heading({ number, title, note }) { return <div className="section-head"><div><span className="eyebrow">{number} / {title}</span><h2 className="serif">{title}</h2></div>{note && <p>{note}</p>}</div> }
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Band />
-      <Projects />
-      <Skills />
-      <About />
-      <Contests />
-      <Journey />
-      <Contact />
-    </>
-  )
+ return <>
+  <section id="home" className="hero"><div className="wrap"><div className="hero-grid"><div>
+   <span className="eyebrow">Software engineer · Dhaka, Bangladesh</span><h1>Imran <span className="name-accent">Emon.</span></h1>
+   <p className="hero-lead">I build <strong>useful digital products</strong> across full-stack development and applied machine learning — turning ideas into thoughtful, reliable software.</p>
+   <div className="hero-meta"><span><FaLocationDot/> Dhaka, Bangladesh</span><span>Open to internships & junior roles</span></div>
+   <div className="hero-actions"><a className="button" href="#projects">Explore my work <FaArrowDown/></a><a className="button secondary" href={profile.resume} target="_blank" rel="noreferrer"><FaFileArrowDown/> View résumé</a></div>
+  </div><div className="hero-photo-wrap"><img className="hero-photo" src={profile.photo} alt="Portrait of Md. Al Imran Emon" width="900" height="1203" fetchPriority="high"/><div className="photo-note"><strong>Building with purpose.</strong><span className="muted">Code · curiosity · consistency</span></div></div></div>
+  <div className="hero-index"><span>Based in Bangladesh</span><span>Full-stack development / AI & ML</span><span>Scroll to explore ↓</span></div></div></section>
+
+  <section id="projects" className="section"><div className="wrap"><Heading number="01" title="Selected work" note="A selection of products and experiments across interfaces, backend systems, data and problem-solving."/>
+   <div className="project-grid">{projects.map((p,i)=><article className="project-card" key={p.slug}><a className="project-image" href={p.live} target="_blank" rel="noreferrer" aria-label={`Open ${p.name} live project`}><img src={p.image} alt={`${p.name} application preview`} loading="lazy" width="1200" height="675"/></a><div className="project-content"><div className="project-topline"><span>0{i+1} · {p.kind}</span><span>{p.category==='ml'?'AI / ML':'Web engineering'}</span></div><h3>{p.name}</h3><p>{p.summary}</p><div className="project-stack">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div><div className="project-links"><a href={`/projects/${p.slug}`}>Case study <FaArrowUpRightFromSquare/></a><a href={p.github} target="_blank" rel="noreferrer"><FaGithub/> Source</a></div></div></article>)}</div>
+  </div></section>
+
+  <section id="skills" className="section"><div className="wrap"><Heading number="02" title="Technical toolkit" note="Tools and technologies I use to design, build, ship and improve software."/><div className="skills-grid">{skills.map(g=><article className="skill-group" key={g.category}><h3>{g.category}</h3><div className="skill-list">{g.tiles.map(t=><span className="skill-tag" key={t.name}>{t.name}</span>)}{(g.tags||[]).map(t=><span className="skill-tag" key={t}>{t}</span>)}</div></article>)}</div></div></section>
+
+  <section id="about" className="section"><div className="wrap"><Heading number="03" title="A little about me"/><div className="about-grid"><div className="about-copy"><p>I'm a Computer Science student at <em>Green University of Bangladesh</em>, interested in building products that make everyday work simpler.</p><p>My work sits between full-stack engineering, data-driven applications and the curiosity to understand how systems work beneath the interface.</p></div><div className="about-facts"><div className="fact"><span>Education</span><strong>B.Sc. Computer Science & Engineering</strong></div><div className="fact"><span>University</span><strong>Green University of Bangladesh</strong></div><div className="fact"><span>Expected graduation</span><strong>August 2027</strong></div><div className="fact"><span>CGPA</span><strong>3.54 / 4.00</strong></div><div className="fact"><span>Current focus</span><strong>MERN / Next.js · AI & ML</strong></div></div></div></div></section>
+
+  <section id="experience" className="section"><div className="wrap"><Heading number="04" title="Experience & leadership" note="Learning to build with people is just as important as learning to build with code."/><div className="timeline">{experience.map(x=><article className="timeline-item" key={x.role}><div className="timeline-date">{x.meta}</div><div><h3>{x.role}</h3><p>{x.org}</p><ul>{x.points.map(y=><li key={y}>{y}</li>)}</ul></div></article>)}{education.map(x=><article className="timeline-item" key={x.school}><div className="timeline-date">{x.meta}</div><div><h3>{x.degree}</h3><p>{x.school} · CGPA {x.stamp.value}</p><p>{x.thesis}</p></div></article>)}</div></div></section>
+
+  <section id="contests" className="section"><div className="wrap"><Heading number="05" title="Problem-solving & achievements" note="Competitive programming has helped me build a disciplined approach to algorithms, debugging and teamwork."/><div className="achievement-grid">{cpAchievements.map(x=><article className="achievement" key={x.label}><strong>{x.target?x.target+x.suffix:x.text}</strong><span>{x.label}</span></article>)}</div></div></section>
+
+  <section id="contact" className="section"><div className="wrap"><div className="contact-panel"><div><span className="eyebrow">Have an opportunity or idea?</span><h2 className="serif">Let's make something <em>meaningful.</em></h2><p>I'm open to software engineering internships, junior developer opportunities and thoughtful collaborations. The best way to reach me is by email.</p></div><a className="button" href={`mailto:${profile.email}`}><FaEnvelope/> Get in touch</a></div><div className="footer-links" style={{marginTop:24}}>{socials.map(s=>{const Icon=icons[s.name]||FaArrowUpRightFromSquare;return <a key={s.name} href={s.url} target="_blank" rel="noreferrer"><Icon/> {s.name}</a>})}</div></div></section>
+ </>
 }
