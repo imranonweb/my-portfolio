@@ -28,7 +28,7 @@ export default function Journey() {
             <SectionHead
               title="Leadership &"
               accent="credentials"
-              sub="Campus technical leadership, industry visit organization, and CS fundamentals certification."
+              sub="Campus leadership & credential."
             />
             <Route>
               {experience.map((x) => (
@@ -80,7 +80,7 @@ export default function Journey() {
             <SectionHead
               title="Academic &"
               accent="languages"
-              sub="Computer Science & Engineering degree, undergraduate thesis focus, and spoken languages."
+              sub="Degree, thesis & languages."
             />
             <Route>
               {education.map((e, i) => (

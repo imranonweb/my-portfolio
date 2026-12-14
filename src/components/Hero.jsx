@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FaDownload, FaArrowDown, FaFileLines, FaLocationDot } from 'react-icons/fa6'
 import { profile, roles, heroStats } from '../data.js'
-import { prefersReducedMotion } from '../hooks/motion.js'
+import { prefersReducedMotion, useCountUp, useMagnetic } from '../hooks/motion.js'
 import SocialLinks from './SocialLinks.jsx'
 import Wheel from './Wheel.jsx'
 
@@ -22,7 +22,22 @@ function Rotator() {
   )
 }
 
+function StatValue({ stat }) {
+  const count = useCountUp(stat.target ?? 0, Boolean(stat.target != null), 1200)
+  if (stat.target != null) {
+    return (
+      <>
+        {count}
+        {stat.suffix || ''}
+      </>
+    )
+  }
+  return stat.text
+}
+
 export default function Hero() {
+  const primaryRef = useMagnetic(0.2)
+
   return (
     <section id="home" className="hero">
       <div className="wrap hero-grid">
@@ -37,17 +52,14 @@ export default function Hero() {
           <p className="designation">{profile.headline}</p>
           <Rotator />
           <p className="lead">
-            Computer Science &amp; Engineering student at Green University of Bangladesh who enjoys
-            solving algorithmic problems and building software that makes everyday tasks easier —
-            combining full-stack development, competitive programming, and an undergraduate thesis on
-            LLM-based cybersecurity.
+            CSE student at Green University · Full-stack builder, CP solver &amp; LLM cybersecurity thesis.
           </p>
           <p className="hero-loc">
             <FaLocationDot aria-hidden="true" />
             <span>{profile.location}</span>
           </p>
           <div className="cta-row">
-            <a className="btn btn-sun" href="#projects">
+            <a ref={primaryRef} className="btn btn-sun" href="#projects">
               View Projects <FaArrowDown aria-hidden="true" />
             </a>
             <div className="cta-resume-group">
@@ -71,7 +83,9 @@ export default function Hero() {
             {heroStats.map((s) => (
               <div key={s.label}>
                 <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
+                <dd>
+                  <StatValue stat={s} />
+                </dd>
               </div>
             ))}
           </dl>

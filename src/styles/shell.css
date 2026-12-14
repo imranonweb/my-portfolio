@@ -102,13 +102,13 @@
 .rot-slot { display: inline-block; overflow: hidden; vertical-align: bottom; }
 .rot-word { display: inline-block; font-weight: 650; color: var(--cream); animation: wordIn 0.65s var(--ease) both; }
 @keyframes wordIn { from { transform: translateY(70%); } to { transform: none; } }
-.lead { max-width: 56ch; margin: 1.1rem 0 0.85rem; color: var(--cream-2); font-size: 1.05rem; }
+.lead { max-width: 54ch; margin: 1rem 0 0.7rem; color: var(--cream-2); font-size: 1.05rem; }
 .lead code {
   font-family: var(--f-mono); font-size: 0.92em; color: var(--marigold);
   background: rgba(255, 185, 46, 0.1); padding: 0.12rem 0.45rem; border-radius: 6px;
 }
 .hero-loc {
-  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.45rem;
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.35rem;
   font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; color: var(--cream-2);
 }
 .hero-loc svg { color: var(--marigold); font-size: 0.9rem; }

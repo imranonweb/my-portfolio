@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FaEnvelope, FaWhatsapp, FaPhone, FaCopy, FaCheck, FaFileLines, FaLocationDot } from 'react-icons/fa6'
 import { profile } from '../data.js'
+import { useMagnetic } from '../hooks/motion.js'
 import Reveal from './Reveal.jsx'
 import SectionHead from './SectionHead.jsx'
 import SocialLinks from './SocialLinks.jsx'
@@ -8,6 +9,7 @@ import Garland from './Garland.jsx'
 
 export default function Contact() {
   const [copied, setCopied] = useState(null)
+  const emailBtnRef = useMagnetic(0.2)
 
   const copy = async (text, key) => {
     try {
@@ -25,7 +27,7 @@ export default function Contact() {
         <SectionHead
           title="Get in"
           accent="touch"
-          sub="Looking for an opportunity to work with an experienced engineering team, contribute to real-world software solutions, and keep growing as a software engineer."
+          sub="Open to software engineering roles, internships, and collaborations."
         />
         <Reveal variant="scale" className="contact-board">
           <Garland className="cb-garland" animated />
@@ -46,7 +48,7 @@ export default function Contact() {
             </div>
 
             <div className="cb-actions">
-              <a className="btn btn-sun" href={`mailto:${profile.email}`}>
+              <a ref={emailBtnRef} className="btn btn-sun" href={`mailto:${profile.email}`}>
                 <FaEnvelope aria-hidden="true" /> Send Email
               </a>
               <button
@@ -68,7 +70,7 @@ export default function Contact() {
 
             <div className="cb-secondary">
               <span className="cb-phone-note">
-                <FaPhone aria-hidden="true" /> Prefer a direct call?{' '}
+                <FaPhone aria-hidden="true" /> Direct call:{' '}
                 <a href={`tel:${profile.phone}`} className="cb-phone-link">
                   {profile.phoneDisplay}
                 </a>

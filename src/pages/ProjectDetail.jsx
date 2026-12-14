@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   FaArrowLeft,
@@ -16,6 +16,11 @@ import ProjectImage from '../components/ProjectImage.jsx'
 export default function ProjectDetail() {
   const { slug } = useParams()
   const [expanded, setExpanded] = useState(false)
+
+  useEffect(() => {
+    setExpanded(false)
+  }, [slug])
+
   const index = projects.findIndex((x) => x.slug === slug)
   const p = projects[index]
 

@@ -1,18 +1,32 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6'
 import { projects } from '../data.js'
+import { useTilt } from '../hooks/motion.js'
 import Reveal from './Reveal.jsx'
 import SectionHead from './SectionHead.jsx'
 import ProjectImage from './ProjectImage.jsx'
 
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'fullstack', label: 'Full-Stack' },
+  { key: 'ml', label: 'Applied ML' },
+]
+
 function Card({ p, index }) {
-  const visibleStack = p.stack.slice(0, 5)
+  const tilt = useTilt(5)
+  const visibleStack = p.stack.slice(0, 4)
   const extraCount = p.stack.length - visibleStack.length
   const repos = p.repos?.length ? p.repos : [{ label: 'GitHub', url: p.github }]
 
   return (
     <Reveal variant="up" delay={index * 70} className="pcard-wrap">
-      <article className={`pcard tone-${p.tone}`}>
+      <article
+        ref={tilt.ref}
+        onPointerMove={tilt.onPointerMove}
+        onPointerLeave={tilt.onPointerLeave}
+        className={`pcard tone-${p.tone}`}
+      >
         <Link to={`/projects/${p.slug}`} className="pcard-shot" aria-label={`${p.name} case study`} tabIndex={-1}>
           <ProjectImage src={p.image} name={p.name} />
           <span className="pcard-kind">{p.kind}</span>
@@ -23,12 +37,7 @@ function Card({ p, index }) {
             <small className={/[ঀ-৿]/.test(p.native) ? 'lang-bn' : ''}>{p.native}</small>
           </h3>
           <p className="pcard-summary">{p.summary}</p>
-          {p.highlight && (
-            <p className="pcard-highlight">
-              <span>Highlight</span>
-              {p.highlight}
-            </p>
-          )}
+          {p.highlight && <p className="pcard-tag">{p.highlight}</p>}
           <ul className="chips" aria-label="Technologies used">
             {visibleStack.map((s) => (
               <li key={s}>{s}</li>
@@ -85,16 +94,41 @@ function Card({ p, index }) {
 }
 
 export default function Projects() {
+  const [filter, setFilter] = useState('all')
+  const visible = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
+  const counts = {
+    all: projects.length,
+    fullstack: projects.filter((p) => p.category === 'fullstack').length,
+    ml: projects.filter((p) => p.category === 'ml').length,
+  }
+
   return (
     <section id="projects" className="section section-raised">
       <div className="wrap">
         <SectionHead
           title="Selected"
           accent="projects"
-          sub="Full-stack web platforms and applied machine-learning work — each with a live deployment, public source code, and an engineering breakdown."
+          sub="Shipped full-stack platforms & applied ML — each live with source code."
         />
-        <div className="pgrid">
-          {projects.map((p, i) => (
+        <div className="pfilter" role="group" aria-label="Filter projects by category">
+          {FILTERS.map((f) => {
+            const active = filter === f.key
+            return (
+              <button
+                key={f.key}
+                type="button"
+                className={`pfilter-btn ${active ? 'is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => setFilter(f.key)}
+              >
+                <span>{f.label}</span>
+                <b>{counts[f.key]}</b>
+              </button>
+            )
+          })}
+        </div>
+        <div className={`pgrid ${visible.length === 1 ? 'pgrid-single' : ''}`}>
+          {visible.map((p, i) => (
             <Card key={p.slug} p={p} index={i} />
           ))}
         </div>
