@@ -33,9 +33,8 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="wrap">
         <SectionHead
-          title="Let&apos;s build"
-          accent="something real"
-          sub="Open to software engineering roles, internships, and technical collaborations."
+          title="Get in"
+          accent="touch"
         />
         <Reveal variant="scale" className="contact-board">
           <Garland className="cb-garland" animated />

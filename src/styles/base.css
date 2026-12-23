@@ -1,20 +1,31 @@
 /* ───────────────────────── tokens ───────────────────────── */
 :root {
-  --ink: #0e0b15;
-  --ink-2: #151120;
-  --ink-3: #1d1830;
-  --ink-4: #2b2445;
-  --cream: #f7eddb;
-  --cream-2: #d6cbb7;
-  --muted: #b5aa9d;
-  --line: rgba(247, 237, 219, 0.12);
-  --line-2: rgba(247, 237, 219, 0.22);
+  /* cinematic color grading: warm-obsidian shadows → violet-slate midtones → parchment highlights */
+  --ink: #0b0911;
+  --ink-2: #12101a;
+  --ink-3: #1a1726;
+  --ink-4: #27223a;
+  --cream: #f5ecd8;
+  --cream-2: #c4baaa;
+  --muted: #8c8478;
+  --line: rgba(245, 236, 216, 0.09);
+  --line-2: rgba(245, 236, 216, 0.17);
+  --line-hi: rgba(245, 236, 216, 0.28);
 
-  --vermilion: #ff4d2e;
-  --marigold: #ffb92e;
-  --teal: #1fd1bd;
-  --magenta: #ff4d94;
-  --leaf: #7ee06a;
+  /* harmonized film-graded accents (never raw RGB neon) */
+  --vermilion: #e86246;
+  --marigold: #f4b740;
+  --teal: #2dc4b6;
+  --magenta: #e06094;
+  --leaf: #6ed47a;
+
+  /* subtle directional surface grade */
+  --grade-surface: linear-gradient(155deg, rgba(245, 236, 216, 0.032) 0%, rgba(11, 9, 17, 0) 58%);
+  --grade-tone: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--tone, var(--marigold)) 9%, transparent) 0%,
+    rgba(11, 9, 17, 0) 55%
+  );
 
   --f-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
   --f-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -23,7 +34,7 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --header-h: 78px;
+  --header-h: 72px;
   --sy: 0px;
   --scroll: 0;
 }
@@ -46,11 +57,13 @@ html {
 body {
   min-height: 100vh;
   font-family: var(--f-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1.03rem;
+  line-height: 1.6;
   color: var(--cream);
   background:
-    radial-gradient(rgba(247, 237, 219, 0.045) 1px, transparent 1.6px) 0 0 / 30px 30px,
+    radial-gradient(ellipse 80% 42% at 18% 0%, rgba(244, 183, 64, 0.065), transparent 65%),
+    radial-gradient(ellipse 65% 38% at 86% 6%, rgba(45, 196, 182, 0.055), transparent 65%),
+    radial-gradient(rgba(245, 236, 216, 0.036) 1px, transparent 1.4px) 0 0 / 28px 28px,
     var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;

@@ -39,10 +39,10 @@ import {
 export const profile = {
   name: 'Md. Al Imran Emon',
   short: 'Emon',
-  bangla: 'আল ইমরান ইমন',
   handle: 'imranonweb',
   designation: 'Software Engineer',
-  headline: 'Software Engineer · CSE Student & ML Enthusiast',
+  headline: 'Full-Stack · Systems · Applied ML',
+  tagline: 'Engineering fast web apps, WASM tools, and explainable ML.',
   location: 'Dhaka, Bangladesh',
   photo: '/emon.jpg',
   resume: 'https://drive.google.com/file/d/1A_tEth6si-HOMbFeigdiE3Hez0K_ThJ-/view?usp=sharing',
@@ -56,18 +56,11 @@ export const profile = {
   linkedinUrl: 'https://www.linkedin.com/in/al-imran-emon/',
 }
 
-export const roles = [
-  'full-stack web systems',
-  'C11 + WebAssembly simulators',
-  'role-scoped APIs & auth',
-  'explainable ML & LLM security',
-]
-
 export const heroStats = [
   { target: 400, suffix: '+', label: 'Problems Solved' },
-  { text: '4th & 7th', label: 'Onsite IDPCs' },
+  { text: 'Dean’s List', label: 'Fall 2023 Honor' },
   { text: '3.54/4.00', label: 'CSE CGPA' },
-  { text: '2★ · Lead', label: 'CodeChef & GUCC' },
+  { text: '4th & 7th', label: 'Onsite IDPCs' },
 ]
 
 export const socials = [
@@ -89,9 +82,9 @@ export const cpAchievements = [
 ]
 
 export const currently = [
-  { icon: 'code', label: 'Full-Stack', text: 'Next.js, React, TypeScript, Node.js & SQL/NoSQL' },
-  { icon: 'shield', label: 'Thesis & ML', text: 'LLM-based cybersecurity thesis · ML enthusiast' },
-  { icon: 'trophy', label: 'Algorithms', text: '400+ solved · 2 IUPCs · 4th & 7th IDPCs' },
+  { icon: 'code', label: 'Full-Stack', text: 'Next.js, React, TypeScript, Node.js, SQL/NoSQL' },
+  { icon: 'shield', label: 'Thesis', text: 'LLM-based cybersecurity · Applied ML' },
+  { icon: 'trophy', label: 'Contests', text: '400+ solved · 2 IUPCs · 4th & 7th IDPCs' },
 ]
 
 export const marqueeSkills = [
@@ -120,66 +113,79 @@ export const marqueeSkills = [
 
 export const skills = [
   {
-    category: 'Languages & CS Core',
-    tone: 'teal',
-    tiles: [
-      { name: 'JavaScript', icon: SiJavascript, color: '#f7df1e' },
-      { name: 'TypeScript', icon: SiTypescript, color: '#4a9dff' },
-      { name: 'C++', icon: SiCplusplus, color: '#2ad4c4' },
-      { name: 'Python', icon: SiPython, color: '#ffd43b' },
-      { name: 'Java', icon: FaJava, color: '#ffb92e' },
-      { name: 'PHP', icon: SiPhp, color: '#8993be' },
-      { name: 'SQL', icon: FaDatabase, color: '#6aa3e8' },
-    ],
-    tags: ['DSA', 'OOP', 'DBMS', 'Problem Solving', 'Teamwork', 'Leadership'],
-  },
-  {
     category: 'Frontend',
+    span: 'bento-5',
     tone: 'vermilion',
     tiles: [
-      { name: 'Next.js', icon: SiNextdotjs, color: '#f7eddb' },
+      { name: 'Next.js', icon: SiNextdotjs, color: '#f5ecd8' },
       { name: 'React.js', icon: SiReact, color: '#61dafb' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38bdf8' },
-      { name: 'shadcn/ui', icon: SiShadcnui, color: '#f7eddb' },
-      { name: 'HTML5', icon: SiHtml5, color: '#ff6b45' },
-      { name: 'CSS3', icon: FaCss3Alt, color: '#4dabf7' },
+      { name: 'shadcn/ui', icon: SiShadcnui, color: '#f5ecd8' },
+      { name: 'HTML5', icon: SiHtml5, color: '#e86246' },
+      { name: 'CSS3', icon: FaCss3Alt, color: '#5ba4f5' },
     ],
   },
   {
-    category: 'Backend, Auth & Databases',
+    category: 'Backend, Auth & Data',
+    span: 'bento-7',
     tone: 'marigold',
     tiles: [
       { name: 'Node.js', icon: SiNodedotjs, color: '#6cc24a' },
-      { name: 'Express.js', icon: SiExpress, color: '#f7eddb' },
-      { name: 'REST APIs', icon: FaPlug, color: '#ffb92e' },
-      { name: 'Better Auth', icon: FaKey, color: '#1fd1bd' },
-      { name: 'JWT', icon: SiJsonwebtokens, color: '#ff4d94' },
-      { name: 'MongoDB', icon: SiMongodb, color: '#47c26b' },
-      { name: 'PostgreSQL', icon: SiPostgresql, color: '#6aa3e8' },
-      { name: 'MySQL', icon: SiMysql, color: '#4db3ff' },
+      { name: 'Express.js', icon: SiExpress, color: '#f5ecd8' },
+      { name: 'REST APIs', icon: FaPlug, color: '#f4b740' },
+      { name: 'Better Auth', icon: FaKey, color: '#2dc4b6' },
+      { name: 'JWT', icon: SiJsonwebtokens, color: '#e06094' },
+      { name: 'MongoDB', icon: SiMongodb, color: '#4ec970' },
+      { name: 'PostgreSQL', icon: SiPostgresql, color: '#73a8eb' },
+      { name: 'MySQL', icon: SiMysql, color: '#58b4fa' },
       { name: 'Supabase', icon: SiSupabase, color: '#3ecf8e' },
     ],
   },
   {
+    category: 'Languages & CS Core',
+    span: 'bento-5',
+    tone: 'teal',
+    tiles: [
+      { name: 'TypeScript', icon: SiTypescript, color: '#559ff5' },
+      { name: 'JavaScript', icon: SiJavascript, color: '#f2d949' },
+      { name: 'C / C++', icon: SiCplusplus, color: '#2dc4b6' },
+      { name: 'Python', icon: SiPython, color: '#f5d04c' },
+      { name: 'Java', icon: FaJava, color: '#f4b740' },
+      { name: 'PHP', icon: SiPhp, color: '#949ec9' },
+      { name: 'SQL', icon: FaDatabase, color: '#73a8eb' },
+    ],
+    tags: ['DSA', 'OOP', 'DBMS', 'WASM', 'Leadership'],
+  },
+  {
     category: 'ML, Security & Tools',
+    span: 'bento-7',
     tone: 'magenta',
     tiles: [
-      { name: 'Scikit-learn', icon: SiScikitlearn, color: '#ff9f43' },
-      { name: 'XGBoost', icon: FaBrain, color: '#ff4d94' },
-      { name: 'SHAP', icon: FaCubes, color: '#1fd1bd' },
-      { name: 'Pandas', icon: SiPandas, color: '#4dabf7' },
-      { name: 'NumPy', icon: SiNumpy, color: '#6aa3e8' },
-      { name: 'Git', icon: SiGit, color: '#ff6b45' },
-      { name: 'GitHub', icon: SiGithub, color: '#f7eddb' },
-      { name: 'Postman', icon: SiPostman, color: '#ff6c37' },
-      { name: 'VS Code', icon: FaTerminal, color: '#4a9dff' },
-      { name: 'Vercel', icon: SiVercel, color: '#f7eddb' },
+      { name: 'Scikit-learn', icon: SiScikitlearn, color: '#f29f4b' },
+      { name: 'XGBoost', icon: FaBrain, color: '#e06094' },
+      { name: 'SHAP', icon: FaCubes, color: '#2dc4b6' },
+      { name: 'Pandas', icon: SiPandas, color: '#5ba4f5' },
+      { name: 'NumPy', icon: SiNumpy, color: '#73a8eb' },
+      { name: 'Git', icon: SiGit, color: '#e86246' },
+      { name: 'GitHub', icon: SiGithub, color: '#f5ecd8' },
+      { name: 'Postman', icon: SiPostman, color: '#f27441' },
+      { name: 'VS Code', icon: FaTerminal, color: '#559ff5' },
+      { name: 'Vercel', icon: SiVercel, color: '#f5ecd8' },
     ],
     highlight: {
       icon: FaShieldHalved,
-      label: 'Undergraduate Thesis',
+      label: 'Thesis',
       value: 'LLM-Based Cybersecurity',
     },
+  },
+]
+
+export const awards = [
+  {
+    title: 'Dean’s List of Meritorious Students',
+    issuer: 'Green University of Bangladesh · Faculty of Science & Engineering',
+    meta: 'Fall 2023 · Outstanding Academic Performance',
+    url: 'https://drive.google.com/file/d/1_OIfM_4OMbgQhiPYT7tAdbqFlQfGnjEb/view',
   },
 ]
 
@@ -225,16 +231,17 @@ export const projects = [
   {
     slug: 'os-lab-studio',
     index: '01',
+    span: 'bento-7',
     flagship: true,
     category: 'systems',
     name: 'OS Lab Studio',
-    native: 'Interactive OS Concepts Simulator',
-    kind: 'Systems · C11 + WASM',
+    native: 'OS Concepts Simulator',
+    kind: 'C11 + WASM',
     tone: 'teal',
     image: '/projects/OS_Lab_Studio.png',
-    highlight: '10 OS Algorithms · C11 → WebAssembly · Zero Backend',
+    highlight: '10 OS Algorithms · C11 → WebAssembly',
     summary:
-      'Browser-native Operating Systems simulator running pure C11 algorithms via Emscripten WebAssembly with step-by-step decision explainers.',
+      'Browser-native OS simulator compiling C11 algorithms to WebAssembly with interactive Gantt playback and explainers.',
     problem:
       'Students struggle to bridge textbook OS scheduling and memory formulas with how algorithms actually make decisions tick by tick.',
     constraints: [
@@ -279,16 +286,17 @@ export const projects = [
   {
     slug: 'pizzahub',
     index: '02',
+    span: 'bento-5',
     flagship: true,
     category: 'fullstack',
     name: 'PizzaHub',
-    native: 'Multi-Role Pizza Marketplace',
-    kind: 'Full-Stack Marketplace',
+    native: 'Pizza Marketplace',
+    kind: 'Full-Stack',
     tone: 'vermilion',
     image: '/projects/pizzahub.png',
-    highlight: '3 Role Dashboards · Better Auth JWT + Stripe Checkout',
+    highlight: '3 Role Portals · JWT + Stripe',
     summary:
-      'Multi-role food marketplace separating Customer, Vendor, and Admin workflows with live order tracking, JWT auth, and Stripe vendor subscriptions.',
+      'Multi-role food marketplace with live order tracking, Better Auth JWT, and Stripe Checkout.',
     problem:
       'Local pizza vendors and customers lack a unified ordering platform with menu discovery, role-based moderation, and transparent order states.',
     constraints: [
@@ -336,16 +344,17 @@ export const projects = [
   {
     slug: 'ehealth',
     index: '03',
+    span: 'bento-4',
     flagship: true,
     category: 'fullstack',
     name: 'E-Health',
-    native: 'Digital Medical Records Portal',
-    kind: 'Healthcare · PostgreSQL RLS',
+    native: 'Medical Records',
+    kind: 'PostgreSQL RLS',
     tone: 'teal',
     image: '/projects/ehealth.png',
-    highlight: '4-Role Clinical Portal · Database-Enforced PostgreSQL RLS',
+    highlight: '4 Roles · Database RLS',
     summary:
-      'Longitudinal digital medical records portal enforcing database-level PostgreSQL Row-Level Security across patients, doctors, labs, and hospitals.',
+      'Unified clinical timeline with database-enforced PostgreSQL Row-Level Security across 4 roles.',
     problem:
       'Patient histories are fragmented across paper prescriptions and disconnected clinics, making secure longitudinal clinical review difficult.',
     constraints: [
@@ -390,16 +399,17 @@ export const projects = [
   {
     slug: 'customer-churn-prediction',
     index: '04',
+    span: 'bento-4',
     flagship: true,
     category: 'ml',
     name: 'ChurnIQ',
-    native: 'Explainable Churn Prediction',
-    kind: 'Applied ML & XAI',
+    native: 'Churn Prediction',
+    kind: 'Applied ML',
     tone: 'magenta',
     image: '/projects/churn.png',
-    highlight: '0.845 ROC-AUC · Per-Customer SHAP Explanations',
+    highlight: '0.845 ROC-AUC · SHAP',
     summary:
-      'Telecom churn prediction app benchmarking classifiers under stratified CV (0.845 ROC-AUC Random Forest) with live per-customer SHAP breakdowns.',
+      'Telco churn classifier (Random Forest, 0.845 ROC-AUC) with live per-customer SHAP drivers.',
     problem:
       'Retention teams cannot act on a black-box churn probability without knowing which specific factors push an individual customer to leave.',
     constraints: [
@@ -444,16 +454,17 @@ export const projects = [
   {
     slug: 'bazardor',
     index: '05',
+    span: 'bento-4',
     flagship: false,
     category: 'fullstack',
     name: 'BazarDor',
     native: 'বাজার দর',
-    kind: 'Full-Stack Web App',
+    kind: 'Web App',
     tone: 'marigold',
     image: '/projects/bazardor.png',
-    highlight: 'Division-wise Rates · Bangla-First UI',
+    highlight: 'Division Rates · Bangla UI',
     summary:
-      'Bangladesh essential commodity price tracker with category filtering and division-wise min/max/avg rate comparisons in a Bangla-friendly interface.',
+      'Bangladesh essential commodity price tracker with category filters and regional comparisons.',
     problem:
       'Shoppers across Bangladesh lack a single accessible place to inspect and compare daily retail staple prices across divisions.',
     constraints: [

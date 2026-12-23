@@ -140,9 +140,8 @@ export default function Contests() {
     <section id="contests" className="section">
       <div id="cp" className="wrap" ref={ref}>
         <SectionHead
-          title="Problem solving &"
-          accent="contests"
-          sub="Algorithmic problem solving in C++ across online judges and onsite contests."
+          title="Competitive"
+          accent="programming"
         />
 
         <div className="cp-highlights">

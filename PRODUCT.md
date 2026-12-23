@@ -45,7 +45,8 @@ A Software Engineer & CSE student whose coding-platform record (Codeforces, Code
 ## Evidence on Hand
 
 - Live ratings snapshot (2026-10-29): Codeforces 966 (max 994, newbie, 12+ rated contests); CodeChef 1434 (2★, Div 3, max 1434, 17 contests, 103 problems, global rank 36973, Bangladesh rank 806); LeetCode contest rating 1421 (2 contests), 14 problems solved.
-- No testimonials, awards, internships or client work exist; none may be invented.
+- Dean's List of Meritorious Students (Fall 2023), Green University of Bangladesh, Faculty of Science & Engineering.
+- No testimonials, internships or client work exist; none may be invented.
 
 ## Product Principles
 

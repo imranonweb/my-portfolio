@@ -25,10 +25,9 @@ export default function About() {
 
           <div className="about-body">
             <Reveal as="p" delay={60}>
-              I&apos;m a CSE student at <strong>Green University of Bangladesh</strong> focused on
-              full-stack web systems and practical software. Alongside competitive programming, I&apos;m
-              an ML enthusiast working on an undergraduate thesis in{' '}
-              <strong>LLM-based cybersecurity</strong>.
+              CSE student at <strong>Green University of Bangladesh</strong> (Dean&apos;s List, Fall
+              2023) focused on production web systems, competitive programming, and an{' '}
+              <strong>LLM cybersecurity</strong> thesis.
             </Reveal>
 
             <ul className="now">
