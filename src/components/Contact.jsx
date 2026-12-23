@@ -1,5 +1,13 @@
 import { useState } from 'react'
-import { FaEnvelope, FaWhatsapp, FaPhone, FaCopy, FaCheck, FaFileLines, FaLocationDot } from 'react-icons/fa6'
+import {
+  FaEnvelope,
+  FaWhatsapp,
+  FaPhone,
+  FaCopy,
+  FaCheck,
+  FaFileLines,
+  FaLocationDot,
+} from 'react-icons/fa6'
 import { profile } from '../data.js'
 import { useMagnetic } from '../hooks/motion.js'
 import Reveal from './Reveal.jsx'
@@ -9,13 +17,13 @@ import Garland from './Garland.jsx'
 
 export default function Contact() {
   const [copied, setCopied] = useState(null)
-  const emailBtnRef = useMagnetic(0.2)
+  const copyBtnRef = useMagnetic(0.2)
 
   const copy = async (text, key) => {
     try {
       await navigator.clipboard.writeText(text)
       setCopied(key)
-      setTimeout(() => setCopied(null), 2200)
+      setTimeout(() => setCopied(null), 2400)
     } catch {
       if (key === 'email') window.location.href = `mailto:${profile.email}`
     }
@@ -25,18 +33,20 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="wrap">
         <SectionHead
-          title="Get in"
-          accent="touch"
-          sub="Open to software engineering roles, internships, and collaborations."
+          title="Let&apos;s build"
+          accent="something real"
+          sub="Open to software engineering roles, internships, and technical collaborations."
         />
         <Reveal variant="scale" className="contact-board">
           <Garland className="cb-garland" animated />
           <div className="cb-inner">
             <div className="cb-primary">
               <div className="cb-primary-top">
-                <span className="cb-channel-label">Primary Email</span>
+                <span className="cb-avail">
+                  <i aria-hidden="true" /> Available for roles &amp; internships
+                </span>
                 <span className="cb-location">
-                  <FaLocationDot aria-hidden="true" /> {profile.location}
+                  <FaLocationDot aria-hidden="true" /> {profile.location} · UTC+6
                 </span>
               </div>
               <div className="cb-mail">
@@ -48,19 +58,20 @@ export default function Contact() {
             </div>
 
             <div className="cb-actions">
-              <a ref={emailBtnRef} className="btn btn-sun" href={`mailto:${profile.email}`}>
-                <FaEnvelope aria-hidden="true" /> Send Email
-              </a>
               <button
+                ref={copyBtnRef}
                 type="button"
-                className="btn btn-line"
+                className="btn btn-sun cb-cta-lg"
                 onClick={() => copy(profile.email, 'email')}
                 aria-live="polite"
               >
                 {copied === 'email' ? <FaCheck aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
-                {copied === 'email' ? 'Copied email' : 'Copy email'}
+                {copied === 'email' ? 'Email Copied' : 'Copy Email'}
               </button>
-              <a className="btn btn-wa" href={profile.whatsapp} target="_blank" rel="noreferrer">
+              <a className="btn btn-line cb-cta-lg" href={`mailto:${profile.email}`}>
+                <FaEnvelope aria-hidden="true" /> Open Mail App
+              </a>
+              <a className="btn btn-line" href={profile.whatsapp} target="_blank" rel="noreferrer">
                 <FaWhatsapp aria-hidden="true" /> WhatsApp
               </a>
               <a className="btn btn-line" href={profile.resume} target="_blank" rel="noreferrer">
@@ -70,7 +81,7 @@ export default function Contact() {
 
             <div className="cb-secondary">
               <span className="cb-phone-note">
-                <FaPhone aria-hidden="true" /> Direct call:{' '}
+                <FaPhone aria-hidden="true" /> Direct phone:{' '}
                 <a href={`tel:${profile.phone}`} className="cb-phone-link">
                   {profile.phoneDisplay}
                 </a>

@@ -22,6 +22,7 @@ export default function Skills() {
                 className={`plate-card tone-${g.tone}`}
               >
                 <div className="plate-head">
+                  <span className="plate-dot" aria-hidden="true" />
                   <h3>{g.category}</h3>
                 </div>
 

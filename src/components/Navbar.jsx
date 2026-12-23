@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { FaXmark } from 'react-icons/fa6'
 import { navLinks, profile } from '../data.js'
-import Lights from './Lights.jsx'
 import Wheel from './Wheel.jsx'
 
 export default function Navbar() {
@@ -75,7 +74,6 @@ export default function Navbar() {
             {open ? <FaXmark /> : <><i /><i /><i /></>}
           </button>
         </div>
-        <Lights />
       </header>
 
       <div id="mobile-menu" className={`sheet ${open ? 'open' : ''}`} aria-hidden={!open}>

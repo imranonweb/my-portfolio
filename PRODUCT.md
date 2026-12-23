@@ -20,7 +20,7 @@ A personal portfolio that proves Imran is a full-stack developer who also solves
 
 ## Positioning
 
-A Software Engineer & CSE student whose coding-platform record (Codeforces, CodeChef), onsite IUPC/IDPC results, and 400+ solved problems sit alongside four shipped projects (PizzaHub, BazarDor, E-Health, ChurnIQ) with live demos and source repositories.
+A Software Engineer & CSE student whose coding-platform record (Codeforces, CodeChef), onsite IUPC/IDPC results, and 400+ solved problems sit alongside five shipped projects (OS Lab Studio, PizzaHub, BazarDor, E-Health, ChurnIQ) with live demos and source repositories.
 
 ## Operating Context
 
@@ -34,7 +34,7 @@ A Software Engineer & CSE student whose coding-platform record (Codeforces, Code
 - Live ratings: Codeforces (public CORS API) and CodeChef (serverless route / CORS proxy with dated snapshot fallback).
 - Contact: Email (`alimranemon93@gmail.com`), phone (`+8801776824668`), and WhatsApp.
 - Resume lives on Google Drive (view + download link).
-- Projects: PizzaHub, BazarDor, E-Health, ChurnIQ, each with a screenshot in `public/projects/`.
+- Projects: OS Lab Studio, PizzaHub, BazarDor, E-Health, ChurnIQ, each with a screenshot in `public/projects/`.
 
 ## Brand Commitments
 

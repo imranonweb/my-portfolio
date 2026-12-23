@@ -19,7 +19,7 @@ export default function About() {
             <p>
               <span>Software engineering</span> first.
               <br />
-              Curious about <em>LLM Security &amp; ML</em>, grounded in algorithms.
+              Curious about LLM Security &amp; ML, grounded in algorithms.
             </p>
           </Reveal>
 

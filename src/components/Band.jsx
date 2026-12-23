@@ -7,7 +7,7 @@ function Track({ hidden = false }) {
       {marqueeSkills.map((n) => (
         <li key={n}>
           {n}
-          <Wheel size={26} />
+          <Wheel size={16} />
         </li>
       ))}
     </ul>
