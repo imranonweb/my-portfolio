@@ -1,4 +1,4 @@
-import { FaDownload, FaArrowDown, FaFileLines } from 'react-icons/fa6'
+import { FaArrowDown, FaEnvelope, FaFileLines } from 'react-icons/fa6'
 import { profile, heroStats } from '../data.js'
 import { useCountUp, useMagnetic } from '../hooks/motion.js'
 import SocialLinks from './SocialLinks.jsx'
@@ -34,25 +34,26 @@ export default function Hero() {
           <p className="designation">{profile.headline}</p>
           <p className="lead">{profile.tagline}</p>
 
+          <p className="hero-avail">
+            <i aria-hidden="true" />
+            <span>{profile.availability}</span>
+          </p>
+
           <div className="cta-row">
             <a ref={primaryRef} className="btn btn-sun" href="#projects">
-              Explore Work <FaArrowDown aria-hidden="true" />
+              View Projects <FaArrowDown aria-hidden="true" />
             </a>
-            <div className="cta-resume-group">
-              <a className="btn btn-line" href={profile.resume} target="_blank" rel="noreferrer">
-                <FaFileLines aria-hidden="true" /> Resume
-              </a>
-              <a
-                className="icon-btn"
-                href={profile.resumeDownload}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Download resume PDF"
-                title="Download resume PDF"
-              >
-                <FaDownload aria-hidden="true" />
-              </a>
-            </div>
+            <a className="btn btn-line" href="#contact">
+              <FaEnvelope aria-hidden="true" /> Get in Touch
+            </a>
+            <a
+              className="btn btn-text hero-resume-link"
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FaFileLines aria-hidden="true" /> Resume
+            </a>
           </div>
 
           <dl className="hero-proof" aria-label="Key milestones">
@@ -82,7 +83,6 @@ export default function Hero() {
               fetchPriority="high"
             />
           </figure>
-          <p className="status"><i /> Open to roles · Dhaka</p>
         </div>
       </div>
     </section>

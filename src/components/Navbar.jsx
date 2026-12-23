@@ -60,10 +60,6 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <a className="nav-resume" href={profile.resume} target="_blank" rel="noreferrer">
-            Resume
-          </a>
-
           <button
             className="burger"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -90,9 +86,6 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <a href={profile.resume} target="_blank" rel="noreferrer" className="sheet-cta" style={{ '--i': navLinks.length }} tabIndex={open ? 0 : -1}>
-            View Resume
-          </a>
         </nav>
       </div>
     </>

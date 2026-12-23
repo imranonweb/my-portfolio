@@ -40,9 +40,10 @@ export const profile = {
   name: 'Md. Al Imran Emon',
   short: 'Emon',
   handle: 'imranonweb',
-  designation: 'Software Engineer',
-  headline: 'Full-Stack · Systems · Applied ML',
-  tagline: 'Engineering fast web apps, WASM tools, and explainable ML.',
+  designation: 'Full-Stack Software Engineer',
+  headline: 'Full-Stack Software Engineer',
+  tagline: 'I build web applications that solve real problems.',
+  availability: 'Open for opportunities',
   location: 'Dhaka, Bangladesh',
   photo: '/emon.jpg',
   resume: 'https://drive.google.com/file/d/1A_tEth6si-HOMbFeigdiE3Hez0K_ThJ-/view?usp=sharing',
@@ -59,8 +60,13 @@ export const profile = {
 export const heroStats = [
   { target: 400, suffix: '+', label: 'Problems Solved' },
   { text: 'Dean’s List', label: 'Fall 2023 Honor' },
-  { text: '3.54/4.00', label: 'CSE CGPA' },
-  { text: '4th & 7th', label: 'Onsite IDPCs' },
+]
+
+export const aboutPillars = [
+  'Software Engineer',
+  'Competitive Programmer',
+  'Leadership',
+  'LLM-Based Security Researcher',
 ]
 
 export const socials = [
@@ -82,9 +88,9 @@ export const cpAchievements = [
 ]
 
 export const currently = [
-  { icon: 'code', label: 'Full-Stack', text: 'Next.js, React, TypeScript, Node.js, SQL/NoSQL' },
+  { icon: 'code', label: 'Development', text: 'Next.js, React, TypeScript, Node.js, PostgreSQL & MongoDB' },
+  { icon: 'trophy', label: 'Algorithms', text: '400+ solved · 2 onsite IUPCs · 4th & 7th IDPCs' },
   { icon: 'shield', label: 'Thesis', text: 'LLM-based cybersecurity · Applied ML' },
-  { icon: 'trophy', label: 'Contests', text: '400+ solved · 2 IUPCs · 4th & 7th IDPCs' },
 ]
 
 export const marqueeSkills = [

@@ -99,26 +99,34 @@
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--marigold);
 }
 .lead {
-  max-width: 40ch; margin: 0.75rem 0 1.55rem; color: var(--cream-2);
-  font-size: clamp(1.06rem, 1.5vw, 1.24rem); line-height: 1.48;
+  max-width: 38ch; margin: 0.7rem 0 1.05rem; color: var(--cream);
+  font-family: var(--f-display); font-weight: 600;
+  font-size: clamp(1.18rem, 1.8vw, 1.48rem); line-height: 1.32; letter-spacing: -0.015em;
+}
+.hero-avail {
+  display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.4rem;
+  font-family: var(--f-mono); font-size: 0.78rem; font-weight: 600; color: var(--cream-2);
+}
+.hero-avail i {
+  width: 7px; height: 7px; transform: rotate(45deg); background: var(--leaf); flex: none;
 }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .cta-row .btn-sun { transition-property: background-color, box-shadow, color; }
-.cta-resume-group { display: inline-flex; align-items: center; gap: 8px; }
+.hero-resume-link { padding-inline: 0.75rem; font-size: 0.92rem; }
 
 .hero-proof {
-  margin-top: 1.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-  padding: 13px 16px; border-radius: 16px;
+  margin-top: 1.5rem; display: inline-grid; grid-template-columns: repeat(2, minmax(150px, max-content)); gap: 12px 24px;
+  padding: 13px 18px; border-radius: 16px;
   background: var(--grade-surface), var(--ink-2);
   border: 1px solid var(--line-2);
 }
 .hero-proof div { display: grid; gap: 3px; min-width: 0; }
 .hero-proof dt {
-  font-family: var(--f-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em;
-  color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--f-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); white-space: nowrap;
 }
 .hero-proof dd {
-  font-family: var(--f-mono); font-weight: 700; font-size: 0.98rem; color: var(--cream);
+  font-family: var(--f-mono); font-weight: 700; font-size: 1.04rem; color: var(--cream);
   font-variant-numeric: tabular-nums;
 }
 .hero-proof div:first-child dd { color: var(--marigold); }
@@ -154,15 +162,6 @@
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%;
   filter: contrast(1.04) saturate(0.94);
 }
-.status {
-  position: absolute; z-index: 4; bottom: -14px; left: 50%; translate: -50% 0; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.44rem 0.98rem; border-radius: 999px;
-  background: var(--ink-2); border: 1px solid var(--line-2);
-  font-family: var(--f-mono); font-size: 0.74rem; font-weight: 600; color: var(--cream);
-  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.85);
-}
-.status i { width: 7px; height: 7px; transform: rotate(45deg); background: var(--leaf); }
 
 /* ───────────────────────── live standings ───────────────────────── */
 .standings { position: relative; padding-bottom: clamp(64px, 8vw, 96px); }
@@ -293,10 +292,10 @@
 @media (max-width: 640px) {
   .hero { padding-top: calc(var(--header-h) + 20px); }
   .hero-grid { gap: 28px; padding-bottom: 40px; }
-  .plate { width: min(68%, 248px); margin: 2px auto 16px; }
-  .status { font-size: 0.7rem; padding: 0.36rem 0.82rem; bottom: -12px; }
-  .lead { font-size: 1rem; margin: 0.6rem 0 1.2rem; }
-  .hero-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; padding: 12px 14px; }
+  .plate { width: min(66%, 240px); margin: 2px auto 6px; }
+  .lead { font-size: 1.12rem; margin: 0.55rem 0 0.85rem; }
+  .hero-avail { margin-bottom: 1.1rem; }
+  .hero-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; padding: 12px 14px; width: 100%; }
   .hero-socials { margin-top: 1.25rem; }
   .foot { flex-direction: column; text-align: center; justify-content: center; gap: 10px; padding: 24px 0 28px; }
 }
@@ -306,10 +305,10 @@
   .brand-code { font-size: 0.92rem; }
   .hero h1 { font-size: clamp(2.15rem, 11vw, 2.9rem); }
   .designation { font-size: 0.78rem; margin-top: 0.65rem; }
-  .cta-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .cta-row .btn-sun { width: 100%; }
-  .cta-resume-group { display: grid; grid-template-columns: 1fr auto; width: 100%; }
-  .cta-resume-group .btn { width: 100%; }
+  .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cta-row .btn-sun,
+  .cta-row .btn-line { width: 100%; padding: 0.75rem 0.9rem; font-size: 0.9rem; }
+  .hero-resume-link { grid-column: 1 / -1; justify-self: start; padding-inline: 0.2rem; min-height: 40px; }
   .socials a { min-width: 44px; height: 44px; padding-inline: 10px; }
   .st-head h2 { font-size: 1.15rem; }
   .st-plat a { font-size: 1rem; }

@@ -1,5 +1,5 @@
 import { FaCode, FaShieldHalved, FaTrophy } from 'react-icons/fa6'
-import { currently } from '../data.js'
+import { aboutPillars, currently } from '../data.js'
 import Reveal from './Reveal.jsx'
 import SectionHead from './SectionHead.jsx'
 
@@ -16,18 +16,25 @@ export default function About() {
         <SectionHead title="About" accent="me" />
         <div className="about-grid">
           <Reveal variant="left" className="about-statement">
-            <p>
-              <span>Software engineering</span> first.
-              <br />
-              Curious about LLM Security &amp; ML, grounded in algorithms.
-            </p>
+            <ol className="about-pillars" aria-label="Core roles">
+              {aboutPillars.map((pillar, i) => (
+                <li key={pillar} className={i === 0 ? 'is-lead' : ''}>
+                  <span className="pillar-idx" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <strong>{pillar}</strong>
+                </li>
+              ))}
+            </ol>
           </Reveal>
 
           <div className="about-body">
             <Reveal as="p" delay={60}>
-              CSE student at <strong>Green University of Bangladesh</strong> (Dean&apos;s List, Fall
-              2023) focused on production web systems, competitive programming, and an{' '}
-              <strong>LLM cybersecurity</strong> thesis.
+              Building full-stack web applications and systems with Next.js, React, TypeScript,
+              Node.js, PostgreSQL, and MongoDB. Grounded in competitive programming with{' '}
+              <strong>400+ solved problems</strong> and onsite IUPC/IDPC placements, alongside an
+              undergraduate thesis on <strong>LLM-based cybersecurity</strong> at Green University of
+              Bangladesh.
             </Reveal>
 
             <ul className="now">
